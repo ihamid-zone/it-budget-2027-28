@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MAZ Budget" />
+  <meta name="apple-mobile-web-app-title" content="MAZ IT Hub" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
-  <title>MAZ IT Budget 2027-28</title>
+  <title>MAZ IT Department Hub</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1a202c;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --navy: #0f172a;
       --primary: #1e3a5f;
       --primary-light: #e8eef5;
+      --accent: #e11d48;
       --opex: #0284c7;
       --capex: #7c3aed;
       --proposed: #d97706;
@@ -28,7 +30,8 @@
       --approved: #059669;
       --approved-bg: #d1fae5;
       --danger: #dc2626;
-      --radius: 12px;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -36,37 +39,160 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
-    .app-shell {
+
+    /* --- Login Screen --- */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 65%, #27364d 100%);
+    }
+    .login-card {
       width: 100%;
-      max-width: 100%;
-      margin: 0;
-      padding: 12px;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    header {
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .login-brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .login-brand h1 { margin: 0; font-size: 19px; color: var(--navy); }
+    .login-brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0;
+      display: inline-block;
+    }
+
+    /* --- App Layout (Rail on Tablet, Bottom Nav on Phone) --- */
+    .app-layout {
+      display: none;
+      min-height: 100vh;
+    }
+    .app-layout.active { display: flex; }
+
+    .side-rail {
+      display: none;
+      width: 224px;
+      flex: 0 0 224px;
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 12px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 14px;
+    }
+    .rail-brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .rail-brand .title { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .rail-brand .sub { font-size: 11px; opacity: 0.7; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: var(--accent); color: #fff; }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      padding-top: calc(12px + env(safe-area-inset-top));
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 45;
+    }
+    .bnav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .bnav-btn span.ico { font-size: 18px; }
+    .bnav-btn.active { color: var(--accent); }
+
+    header.top-bar {
       position: sticky;
       top: 8px;
-      z-index: 40;
-      background: var(--primary);
+      z-index: 35;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
       color: #fff;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: var(--radius);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(30,58,95,0.2);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; }
-    header .sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 6px; }
+    header.top-bar h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    header.top-bar .sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+    .hdr-actions { display: flex; gap: 6px; align-items: center; }
     .sync-pill {
       display: inline-block;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 10px;
       background: rgba(255,255,255,0.2);
       margin-left: 6px;
@@ -77,16 +203,63 @@
       border: none;
       color: #fff;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 8px 11px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
+
+    /* --- Hub Views --- */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.12s ease;
+    }
+    .hub-card:active { transform: scale(0.99); }
+    .hub-card .hub-left { display: flex; align-items: center; gap: 14px; }
+    .hub-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: var(--primary-light);
+    }
+    .hub-card h3 { margin: 0; font-size: 16px; }
+    .hub-card p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .hub-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .hub-pill.soon { background: #f1f5f9; color: var(--muted); }
+
+    /* --- Common Cards & Budget UI --- */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
     .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .stat-box { background: var(--bg); border-radius: 10px; padding: 10px; }
@@ -106,7 +279,7 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin: 12px 0 6px;
+      margin: 14px 0 8px;
     }
     .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .h-scroll::-webkit-scrollbar { display: none; }
@@ -125,7 +298,7 @@
     .prog-chip .p-amt { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; }
     .month-pill {
       flex: 0 0 auto;
-      background: var(--bg);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 9px;
@@ -135,9 +308,9 @@
     .month-pill .m-name { font-size: 11px; color: var(--muted); font-weight: 600; }
     .month-pill .m-amt { font-size: 12px; font-weight: 700; margin-top: 2px; }
     .filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .search-input, input[type="text"], input[type="number"], input[type="url"], input[type="password"], select, textarea {
+    input[type="text"], input[type="number"], input[type="url"], input[type="password"], select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
@@ -156,11 +329,7 @@
       cursor: pointer;
     }
     .filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .items-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .items-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .item-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -169,6 +338,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--shadow);
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-title { font-size: 15px; font-weight: 700; }
@@ -200,21 +370,24 @@
       color: var(--text);
     }
     .btn-sm.danger { color: var(--danger); }
+
     .fab {
       position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom));
+      bottom: calc(74px + env(safe-area-inset-bottom));
       right: 18px;
-      background: var(--primary);
+      background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 28px;
       padding: 14px 20px;
       font-size: 15px;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(30,58,95,0.35);
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
       cursor: pointer;
-      z-index: 50;
+      z-index: 44;
+      display: none;
     }
+
     .modal {
       display: none;
       position: fixed;
@@ -233,38 +406,6 @@
       padding: 14px;
       padding-top: calc(14px + env(safe-area-inset-top));
       padding-bottom: calc(36px + env(safe-area-inset-bottom));
-    }
-    @media (min-width: 560px) {
-      .app-shell { padding: 16px 20px; }
-      .summary-grid { grid-template-columns: repeat(4, 1fr); }
-      .months-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (min-width: 680px) {
-      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .h-scroll {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-        overflow-x: visible;
-      }
-      .prog-chip, .month-pill { min-width: 0; }
-      .filters {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-      .filters .search-input { flex: 1 1 240px; }
-      .modal-body {
-        width: 95%;
-        min-height: auto;
-        margin: 18px auto;
-        border-radius: 16px;
-        padding: 20px;
-      }
-      .prog-select-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .items-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .months-grid { grid-template-columns: repeat(6, 1fr); }
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-header h2 { margin: 0; font-size: 18px; }
@@ -318,6 +459,17 @@
       margin-top: 8px;
     }
     .btn-primary:disabled { opacity: 0.6; }
+    .btn-danger {
+      width: 100%;
+      padding: 12px;
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .toast {
       position: fixed;
       bottom: calc(80px + env(safe-area-inset-bottom));
@@ -332,78 +484,306 @@
       z-index: 200;
     }
     .empty-state { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 32px 16px; font-size: 14px; }
+
+    /* Responsive Tablet & Desktop */
+    @media (min-width: 560px) {
+      .main-area { padding: 16px 20px calc(86px + env(safe-area-inset-bottom)); }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .months-grid { grid-template-columns: repeat(4, 1fr); }
+      .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .side-rail { display: flex; }
+      .bottom-nav { display: none; }
+      .main-area { padding: 18px 24px 32px; }
+      .fab { bottom: 24px; right: 24px; }
+      .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .h-scroll {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+        overflow-x: visible;
+      }
+      .prog-chip, .month-pill { min-width: 0; }
+      .filters { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .filters .search-input { flex: 1 1 240px; }
+      .modal-body { width: 95%; min-height: auto; margin: 18px auto; border-radius: 16px; padding: 20px; }
+      .prog-select-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .items-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .months-grid { grid-template-columns: repeat(6, 1fr); }
+    }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header>
-      <div>
-        <h1>MAZ IT Budget 2027–28 <span class="sync-pill" id="syncBadge">Init</span></h1>
-        <div class="sub">FY Mar 2027 – Feb 2028 • INR (₹) • v3</div>
-      </div>
-      <div class="hdr-actions">
-        <button class="icon-btn" onclick="openSettings()" title="Connection Settings">⚙</button>
-        <button class="icon-btn" onclick="loadData()">↻ Sync</button>
-      </div>
-    </header>
 
-    <div class="card">
-      <div class="grand-total">
-        <span class="stat-label" style="font-size:13px;">TOTAL BUDGET</span>
-        <span class="amt" id="grandTotal">₹0</span>
+  <!-- 1. LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="./icon-192.png" alt="MZ IT Logo" />
+        <div>
+          <h1>MZ IT Department</h1>
+          <p>Mahad Al Zahra • Sign in to continue</p>
+        </div>
       </div>
-      <div class="summary-grid">
-        <div class="stat-box">
-          <div class="stat-label">IT (OpEx)</div>
-          <div class="stat-val" style="color:var(--opex)" id="opexTotal">₹0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">IT-Setup (CapEx)</div>
-          <div class="stat-val" style="color:var(--capex)" id="capexTotal">₹0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Proposed</div>
-          <div class="stat-val" style="color:var(--proposed)" id="proposedTotal">₹0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Approved</div>
-          <div class="stat-val" style="color:var(--approved)" id="approvedTotal">₹0</div>
-        </div>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password" />
+      </div>
+      <button type="button" class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In</button>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
+        <button type="button" class="link-btn" onclick="openSettings()">⚙ Server & Passkey Setup</button>
+        <span style="font-size:11px;color:var(--muted);">v4</span>
       </div>
     </div>
-
-    <div class="section-title">Programs (Direct + Shared)</div>
-    <div class="h-scroll" id="programStrip"></div>
-
-    <div class="section-title">Monthly Plan (Mar-27 – Feb-28)</div>
-    <div class="h-scroll" id="monthStrip"></div>
-
-    <div class="section-title">Budget Line Items (<span id="itemCount">0</span>)</div>
-    <div class="filters">
-      <input type="text" id="searchBox" class="search-input" placeholder="Search item, spec, or ID..." oninput="renderList()" />
-      <div class="chip-row">
-        <button class="filter-chip active" data-head="ALL" onclick="setHeadFilter('ALL', this)">All Heads</button>
-        <button class="filter-chip" data-head="IT (OpEx)" onclick="setHeadFilter('IT (OpEx)', this)">IT (OpEx)</button>
-        <button class="filter-chip" data-head="IT-Setup (CapEx)" onclick="setHeadFilter('IT-Setup (CapEx)', this)">IT-Setup (CapEx)</button>
-      </div>
-      <div class="chip-row">
-        <button class="filter-chip active" data-status="ALL" onclick="setStatusFilter('ALL', this)">All Status</button>
-        <button class="filter-chip" data-status="Proposed" onclick="setStatusFilter('Proposed', this)">Proposed</button>
-        <button class="filter-chip" data-status="Approved" onclick="setStatusFilter('Approved', this)">Approved</button>
-      </div>
-    </div>
-
-    <div id="itemsList" class="items-grid"></div>
   </div>
 
-  <button class="fab" onclick="openForm()">+ Add Item</button>
+  <!-- 2. MAIN APP SHELL (AFTER LOGIN) -->
+  <div id="appLayout" class="app-layout">
+    <!-- Tablet / Desktop Left Rail -->
+    <aside class="side-rail">
+      <div>
+        <div class="rail-brand">
+          <img src="./icon-192.png" alt="MZ" />
+          <div>
+            <div class="title">MAZ IT Dept</div>
+            <div class="sub" id="railUser">Admin</div>
+          </div>
+        </div>
+        <button class="nav-item active" data-tab="hub" onclick="switchTab('hub')">🏠 Dashboard</button>
+        <button class="nav-item" data-tab="budget" onclick="switchTab('budget')">💰 Budget 2027–28</button>
+        <button class="nav-item" data-tab="inventory" onclick="switchTab('inventory')">📦 Inventory</button>
+        <button class="nav-item" data-tab="kgs" onclick="switchTab('kgs')">🏫 KGs</button>
+        <button class="nav-item" data-tab="office" onclick="switchTab('office')">🏢 Office</button>
+      </div>
+      <div>
+        <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">⚙ Settings & Passkey</button>
+        <button class="nav-item" onclick="doLogout()">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="top-bar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" id="backHubBtn" style="display:none;" onclick="switchTab('hub')">← Hub</button>
+          <div>
+            <h1 id="pageTitle">IT Department Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
+            <div class="sub" id="pageSub">Mahad Al Zahra • v4</div>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button class="icon-btn" onclick="switchTab('settings')" title="Settings & Passkey">⚙</button>
+          <button class="icon-btn" onclick="loadData()">↻ Sync</button>
+        </div>
+      </header>
+
+      <!-- TAB: HUB -->
+      <section id="tab_hub">
+        <div class="card">
+          <div class="grand-total">
+            <span class="stat-label" style="font-size:13px;">2027–28 IT BUDGET OVERVIEW</span>
+            <span class="amt" id="hubGrandTotal">₹0</span>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div class="stat-label">IT (OpEx)</div>
+              <div class="stat-val" style="color:var(--opex)" id="hubOpex">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">IT-Setup (CapEx)</div>
+              <div class="stat-val" style="color:var(--capex)" id="hubCapex">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Proposed</div>
+              <div class="stat-val" style="color:var(--proposed)" id="hubProposed">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Approved</div>
+              <div class="stat-val" style="color:var(--approved)" id="hubApproved">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Department Modules</div>
+        <div class="hub-grid">
+          <div class="hub-card" onclick="switchTab('budget')">
+            <div class="hub-left">
+              <div class="hub-ico">💰</div>
+              <div>
+                <h3>Budget 2027–28</h3>
+                <p id="hubBudgetSub">FY Mar 2027 – Feb 2028 • 7 Programs</p>
+              </div>
+            </div>
+            <span class="hub-pill">Open →</span>
+          </div>
+          <div class="hub-card" onclick="switchTab('inventory')">
+            <div class="hub-left">
+              <div class="hub-ico" style="background:#e0f2fe;">📦</div>
+              <div>
+                <h3>Inventory</h3>
+                <p>IT assets, stock & assignments</p>
+              </div>
+            </div>
+            <span class="hub-pill soon">Setup</span>
+          </div>
+          <div class="hub-card" onclick="switchTab('kgs')">
+            <div class="hub-left">
+              <div class="hub-ico" style="background:#fef3c7;">🏫</div>
+              <div>
+                <h3>KGs</h3>
+                <p>KG classrooms & AV/IT setup</p>
+              </div>
+            </div>
+            <span class="hub-pill soon">Setup</span>
+          </div>
+          <div class="hub-card" onclick="switchTab('office')">
+            <div class="hub-left">
+              <div class="hub-ico" style="background:#ede9fe;">🏢</div>
+              <div>
+                <h3>Office</h3>
+                <p>Office systems, internet & tools</p>
+              </div>
+            </div>
+            <span class="hub-pill soon">Setup</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BUDGET -->
+      <section id="tab_budget" style="display:none;">
+        <div class="card">
+          <div class="grand-total">
+            <span class="stat-label" style="font-size:13px;">TOTAL BUDGET</span>
+            <span class="amt" id="grandTotal">₹0</span>
+          </div>
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div class="stat-label">IT (OpEx)</div>
+              <div class="stat-val" style="color:var(--opex)" id="opexTotal">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">IT-Setup (CapEx)</div>
+              <div class="stat-val" style="color:var(--capex)" id="capexTotal">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Proposed</div>
+              <div class="stat-val" style="color:var(--proposed)" id="proposedTotal">₹0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Approved</div>
+              <div class="stat-val" style="color:var(--approved)" id="approvedTotal">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Programs (Direct + Shared)</div>
+        <div class="h-scroll" id="programStrip"></div>
+
+        <div class="section-title">Monthly Plan (Mar-27 – Feb-28)</div>
+        <div class="h-scroll" id="monthStrip"></div>
+
+        <div class="section-title">Budget Line Items (<span id="itemCount">0</span>)</div>
+        <div class="filters">
+          <input type="text" id="searchBox" class="search-input" placeholder="Search item, spec, or ID..." oninput="renderList()" />
+          <div class="chip-row">
+            <button class="filter-chip active" data-head="ALL" onclick="setHeadFilter('ALL', this)">All Heads</button>
+            <button class="filter-chip" data-head="IT (OpEx)" onclick="setHeadFilter('IT (OpEx)', this)">IT (OpEx)</button>
+            <button class="filter-chip" data-head="IT-Setup (CapEx)" onclick="setHeadFilter('IT-Setup (CapEx)', this)">IT-Setup (CapEx)</button>
+          </div>
+          <div class="chip-row">
+            <button class="filter-chip active" data-status="ALL" onclick="setStatusFilter('ALL', this)">All Status</button>
+            <button class="filter-chip" data-status="Proposed" onclick="setStatusFilter('Proposed', this)">Proposed</button>
+            <button class="filter-chip" data-status="Approved" onclick="setStatusFilter('Approved', this)">Approved</button>
+          </div>
+        </div>
+
+        <div id="itemsList" class="items-grid"></div>
+      </section>
+
+      <!-- PLACEHOLDER TABS -->
+      <section id="tab_inventory" style="display:none;">
+        <div class="card" style="text-align:center;padding:36px 18px;">
+          <div style="font-size:40px;">📦</div>
+          <h2 style="margin:10px 0 6px;">IT Inventory Module</h2>
+          <p style="color:var(--muted);font-size:14px;">Ready to connect to a new Sheet tab (Assets, Serials, Program Allocation, Stock).</p>
+        </div>
+      </section>
+      <section id="tab_kgs" style="display:none;">
+        <div class="card" style="text-align:center;padding:36px 18px;">
+          <div style="font-size:40px;">🏫</div>
+          <h2 style="margin:10px 0 6px;">KGs IT Module</h2>
+          <p style="color:var(--muted);font-size:14px;">Ready to track KG classroom IT setups, smart TVs, projectors & support.</p>
+        </div>
+      </section>
+      <section id="tab_office" style="display:none;">
+        <div class="card" style="text-align:center;padding:36px 18px;">
+          <div style="font-size:40px;">🏢</div>
+          <h2 style="margin:10px 0 6px;">IT Office Module</h2>
+          <p style="color:var(--muted);font-size:14px;">Ready for office tasks, vendor quotes, renewals & daily operations.</p>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS & PASSKEY -->
+      <section id="tab_settings" style="display:none;">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Account</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">
+            Signed in as <strong id="settingsUserName">-</strong> (<span id="settingsUserRole">-</span>)
+          </p>
+          <div class="field">
+            <label>Current Password</label>
+            <input type="password" id="pwdOld" placeholder="Current password" />
+          </div>
+          <div class="field">
+            <label>New Password</label>
+            <input type="password" id="pwdNew" placeholder="New password (min 4 chars)" />
+          </div>
+          <button type="button" class="btn-primary" onclick="updatePassword()">Update Password</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Google Sheet API & Passkey</h3>
+          <div class="field">
+            <label>Apps Script Web App URL</label>
+            <input type="url" id="sCfgUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="field">
+            <label>API Passkey</label>
+            <input type="password" id="sCfgKey" placeholder="MAZ-IT-2027-8492" />
+          </div>
+          <button type="button" class="btn-primary" onclick="saveSettingsFromTab()">Save & Sync</button>
+        </div>
+
+        <button type="button" class="btn-danger" onclick="doLogout()">Sign Out</button>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-tab="hub" onclick="switchTab('hub')"><span class="ico">🏠</span>Hub</button>
+      <button class="bnav-btn" data-tab="budget" onclick="switchTab('budget')"><span class="ico">💰</span>Budget</button>
+      <button class="bnav-btn" data-tab="inventory" onclick="switchTab('inventory')"><span class="ico">📦</span>Inventory</button>
+      <button class="bnav-btn" data-tab="kgs" onclick="switchTab('kgs')"><span class="ico">🏫</span>KGs</button>
+      <button class="bnav-btn" data-tab="office" onclick="switchTab('office')"><span class="ico">🏢</span>Office</button>
+    </nav>
+  </div>
+
+  <button class="fab" id="budgetFab" onclick="openForm()">+ Add Item</button>
   <div class="toast" id="toast"></div>
 
-  <!-- Connection Settings Modal -->
+  <!-- Server Connection Modal (accessible from Login screen) -->
   <div class="modal" id="settingsModal">
-    <div class="modal-body" style="min-height:auto;margin-top:40px;border-radius:14px;">
+    <div class="modal-body" style="min-height:auto;margin-top:40px;border-radius:16px;max-width:460px;">
       <div class="modal-header">
-        <h2>Connect Google Sheet API</h2>
+        <h2>Server & Passkey Setup</h2>
         <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeSettings()">✕</button>
       </div>
       <div class="field">
@@ -411,14 +791,14 @@
         <input type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div class="field">
-        <label>API Secret Key</label>
+        <label>API Passkey</label>
         <input type="password" id="cfgKey" placeholder="MAZ-IT-2027-8492" />
       </div>
-      <button type="button" class="btn-primary" onclick="saveSettings()">Save & Connect</button>
+      <button type="button" class="btn-primary" onclick="saveSettings()">Save Server Settings</button>
     </div>
   </div>
 
-  <!-- Add / Edit Modal -->
+  <!-- Add / Edit Budget Item Modal -->
   <div class="modal" id="itemModal">
     <div class="modal-body">
       <div class="modal-header">
@@ -512,18 +892,16 @@
   <script>
     const CACHE_KEY = 'MAZ_IT_BUDGET_2027_28_CACHE_V1';
     const CFG_KEY = 'MAZ_IT_BUDGET_CFG_V1';
+    const AUTH_KEY = 'MAZ_IT_AUTH_USER_V1';
 
     const COLOR_MAP = {
-      red: '#dc2626',
-      blue: '#2563eb',
-      green: '#16a34a',
-      brown: '#92400e',
-      purple: '#7c3aed',
-      pink: '#db2777',
-      grey: '#64748b',
+      red: '#dc2626', blue: '#2563eb', green: '#16a34a',
+      brown: '#92400e', purple: '#7c3aed', pink: '#db2777', grey: '#64748b',
     };
 
     let state = {
+      user: null,
+      activeTab: 'hub',
       itemsMaster: [],
       programs: [],
       budgetItems: [],
@@ -546,11 +924,7 @@
     }
 
     function getCfg() {
-      try {
-        return JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch (e) { return {}; }
     }
 
     function openSettings() {
@@ -567,18 +941,24 @@
     function saveSettings() {
       const url = document.getElementById('cfgUrl').value.trim();
       const key = document.getElementById('cfgKey').value.trim();
-      if (!url) {
-        showToast('Please paste your Apps Script Web App URL');
-        return;
-      }
+      if (!url) { showToast('Please paste your Apps Script Web App URL'); return; }
       localStorage.setItem(CFG_KEY, JSON.stringify({ url, key }));
       closeSettings();
+      showToast('Server settings saved');
+    }
+
+    function saveSettingsFromTab() {
+      const url = document.getElementById('sCfgUrl').value.trim();
+      const key = document.getElementById('sCfgKey').value.trim();
+      if (!url) { showToast('Please enter Web App URL'); return; }
+      localStorage.setItem(CFG_KEY, JSON.stringify({ url, key }));
       loadData();
+      showToast('Saved & synced');
     }
 
     async function apiGet(action) {
       const cfg = getCfg();
-      if (!cfg.url) throw new Error('API URL not configured');
+      if (!cfg.url) throw new Error('Server URL not configured');
       const u = `${cfg.url}?action=${encodeURIComponent(action)}&key=${encodeURIComponent(cfg.key || '')}`;
       const res = await fetch(u, { method: 'GET' });
       const json = await res.json();
@@ -588,7 +968,7 @@
 
     async function apiPost(action, payload) {
       const cfg = getCfg();
-      if (!cfg.url) throw new Error('API URL not configured');
+      if (!cfg.url) throw new Error('Server URL not configured');
       const res = await fetch(cfg.url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -600,6 +980,63 @@
     }
 
     window.onload = function() {
+      try {
+        const savedUser = localStorage.getItem(AUTH_KEY);
+        if (savedUser) state.user = JSON.parse(savedUser);
+      } catch (e) {}
+
+      if (state.user) {
+        enterApp();
+      } else {
+        const cfg = getCfg();
+        if (!cfg.url) openSettings();
+      }
+    };
+
+    async function doLogin() {
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      if (!username || !password) { showToast('Enter username & password'); return; }
+
+      const cfg = getCfg();
+      if (!cfg.url) { openSettings(); showToast('Set Server URL first'); return; }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const user = await apiPost('login', { username, password });
+        state.user = user;
+        localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+        document.getElementById('loginPass').value = '';
+        enterApp();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    }
+
+    function doLogout() {
+      localStorage.removeItem(AUTH_KEY);
+      state.user = null;
+      document.getElementById('appLayout').classList.remove('active');
+      document.getElementById('budgetFab').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function enterApp() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appLayout').classList.add('active');
+      document.getElementById('railUser').textContent = state.user.fullName || state.user.username;
+      document.getElementById('settingsUserName').textContent = state.user.fullName || state.user.username;
+      document.getElementById('settingsUserRole').textContent = state.user.role || 'Admin';
+
+      const cfg = getCfg();
+      document.getElementById('sCfgUrl').value = cfg.url || '';
+      document.getElementById('sCfgKey').value = cfg.key || '';
+
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
@@ -613,14 +1050,50 @@
         }
       } catch (e) {}
 
-      const cfg = getCfg();
-      if (!cfg.url) {
-        setSyncBadge('Setup');
-        openSettings();
-      } else {
-        loadData();
+      switchTab('hub');
+      loadData();
+    }
+
+    async function updatePassword() {
+      const oldPassword = document.getElementById('pwdOld').value;
+      const newPassword = document.getElementById('pwdNew').value;
+      try {
+        await apiPost('changePassword', {
+          username: state.user.username,
+          oldPassword,
+          newPassword,
+        });
+        document.getElementById('pwdOld').value = '';
+        document.getElementById('pwdNew').value = '';
+        showToast('Password updated');
+      } catch (err) {
+        showToast(err.message);
       }
-    };
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['hub', 'budget', 'inventory', 'kgs', 'office', 'settings'].forEach(t => {
+        document.getElementById('tab_' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+      document.querySelectorAll('[data-tab]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-tab') === tab);
+      });
+      document.getElementById('budgetFab').style.display = (tab === 'budget') ? 'block' : 'none';
+      document.getElementById('backHubBtn').style.display = (tab === 'hub') ? 'none' : 'inline-block';
+
+      const titles = {
+        hub: ['IT Department Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v4`],
+        budget: ['MAZ IT Budget 2027–28', 'FY Mar 2027 – Feb 2028 • INR (₹)'],
+        inventory: ['Inventory', 'IT Assets & Stock'],
+        kgs: ['KGs IT', 'Classroom & AV Support'],
+        office: ['Office IT', 'Systems & Operations'],
+        settings: ['Settings & Passkey', 'Account & Google Sheet API'],
+      };
+      const [tTitle, tSub] = titles[tab] || titles.hub;
+      document.getElementById('pageTitle').innerHTML = `${tTitle} <span class="sync-pill" id="syncBadge">${document.getElementById('syncBadge')?.textContent || 'Synced'}</span>`;
+      document.getElementById('pageSub').textContent = tSub;
+    }
 
     function setSyncBadge(text) {
       const el = document.getElementById('syncBadge');
@@ -688,6 +1161,13 @@
       document.getElementById('capexTotal').textContent = formatINR(capex);
       document.getElementById('proposedTotal').textContent = formatINR(proposed);
       document.getElementById('approvedTotal').textContent = formatINR(approved);
+
+      document.getElementById('hubGrandTotal').textContent = formatINR(grand);
+      document.getElementById('hubOpex').textContent = formatINR(opex);
+      document.getElementById('hubCapex').textContent = formatINR(capex);
+      document.getElementById('hubProposed').textContent = formatINR(proposed);
+      document.getElementById('hubApproved').textContent = formatINR(approved);
+      document.getElementById('hubBudgetSub').textContent = `${state.budgetItems.length} line items • ${formatINR(grand)}`;
     }
 
     function renderProgramStrip() {

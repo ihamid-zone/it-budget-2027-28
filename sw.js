@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maz-it-budget-v3';
+const CACHE_NAME = 'maz-it-budget-v4';
 const ASSETS = [
   './',
   './index.html',
