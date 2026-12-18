@@ -1,13 +1,13 @@
 {
-  "name": "MAZ IT Budget 2027-28",
-  "short_name": "MAZ Budget",
-  "description": "Mahad Al Zahra IT Department 2027-28 Budget Planner (INR)",
+  "name": "MZ IT Dept",
+  "short_name": "MZ IT Dept",
+  "description": "Mahad Al Zahra IT Department Hub & 2027-28 Budget Planner (INR)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#111111",
-  "theme_color": "#1e3a5f",
+  "background_color": "#EBEDE3",
+  "theme_color": "#0B1849",
   "icons": [
     {
       "src": "./icon-192.png",

@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0B1849" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MAZ IT Hub" />
+  <meta name="apple-mobile-web-app-title" content="MZ IT Dept" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
-  <title>MAZ IT Department Hub</title>
+  <title>MZ IT Dept</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #EBEDE3;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --navy: #0f172a;
-      --primary: #1e3a5f;
-      --primary-light: #e8eef5;
-      --accent: #e11d48;
-      --opex: #0284c7;
-      --capex: #7c3aed;
-      --proposed: #d97706;
+      --text: #0B1849;
+      --muted: #546170;
+      --border: #d6d9ce;
+      --navy: #0B1849;
+      --primary: #124D1C;
+      --primary-light: #e5efe7;
+      --accent: #E4B028;
+      --opex: #0B1849;
+      --capex: #124D1C;
+      --proposed: #b45309;
       --proposed-bg: #fef3c7;
-      --approved: #059669;
-      --approved-bg: #d1fae5;
+      --approved: #124D1C;
+      --approved-bg: #dcfce7;
       --danger: #dc2626;
       --radius: 14px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 20px rgba(11, 24, 73, 0.07);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 65%, #27364d 100%);
+      background: linear-gradient(145deg, #0B1849 0%, #0f2942 60%, #124D1C 100%);
     }
     .login-card {
       width: 100%;
@@ -132,7 +132,7 @@
       text-align: left;
     }
     .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-item.active { background: var(--accent); color: #fff; }
+    .nav-item.active { background: var(--accent); color: #0B1849; font-weight: 700; }
 
     .main-area {
       flex: 1;
@@ -169,7 +169,7 @@
       cursor: pointer;
     }
     .bnav-btn span.ico { font-size: 18px; }
-    .bnav-btn.active { color: var(--accent); }
+    .bnav-btn.active { color: var(--primary); }
 
     header.top-bar {
       position: sticky;
@@ -375,14 +375,14 @@
       position: fixed;
       bottom: calc(74px + env(safe-area-inset-bottom));
       right: 18px;
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 28px;
       padding: 14px 20px;
       font-size: 15px;
       font-weight: 700;
-      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 8px 22px rgba(18, 77, 28, 0.35);
       cursor: pointer;
       z-index: 44;
       display: none;
@@ -540,7 +540,7 @@
 
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
         <button type="button" class="link-btn" onclick="openSettings()">⚙ Server & Passkey Setup</button>
-        <span style="font-size:11px;color:var(--muted);">v4</span>
+        <span style="font-size:11px;color:var(--muted);">v1.0</span>
       </div>
     </div>
   </div>
@@ -553,7 +553,7 @@
         <div class="rail-brand">
           <img src="./icon-192.png" alt="MZ" />
           <div>
-            <div class="title">MAZ IT Dept</div>
+            <div class="title">MZ IT Dept</div>
             <div class="sub" id="railUser">Admin</div>
           </div>
         </div>
@@ -576,7 +576,7 @@
           <button class="icon-btn" id="backHubBtn" style="display:none;" onclick="switchTab('hub')">← Hub</button>
           <div>
             <h1 id="pageTitle">IT Department Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
-            <div class="sub" id="pageSub">Mahad Al Zahra • v4</div>
+            <div class="sub" id="pageSub">Mahad Al Zahra • v1.0</div>
           </div>
         </div>
         <div class="hdr-actions">
@@ -638,18 +638,18 @@
             <div class="hub-left">
               <div class="hub-ico" style="background:#fef3c7;">🏫</div>
               <div>
-                <h3>KGs</h3>
-                <p>KG classrooms & AV/IT setup</p>
+                <h3>KGs (Khidmat Guzar)</h3>
+                <p>Teachers, assignments & IT devices</p>
               </div>
             </div>
             <span class="hub-pill soon">Setup</span>
           </div>
           <div class="hub-card" onclick="switchTab('office')">
             <div class="hub-left">
-              <div class="hub-ico" style="background:#ede9fe;">🏢</div>
+              <div class="hub-ico" style="background:#B9E4E8;">🏢</div>
               <div>
-                <h3>Office</h3>
-                <p>Office systems, internet & tools</p>
+                <h3>Offices</h3>
+                <p>Office layouts, holders & equipment</p>
               </div>
             </div>
             <span class="hub-pill soon">Setup</span>
@@ -719,15 +719,15 @@
       <section id="tab_kgs" style="display:none;">
         <div class="card" style="text-align:center;padding:36px 18px;">
           <div style="font-size:40px;">🏫</div>
-          <h2 style="margin:10px 0 6px;">KGs IT Module</h2>
-          <p style="color:var(--muted);font-size:14px;">Ready to track KG classroom IT setups, smart TVs, projectors & support.</p>
+          <h2 style="margin:10px 0 6px;">KGs (Khidmat Guzar)</h2>
+          <p style="color:var(--muted);font-size:14px;">Teachers directory, program roles & assigned IT devices.</p>
         </div>
       </section>
       <section id="tab_office" style="display:none;">
         <div class="card" style="text-align:center;padding:36px 18px;">
           <div style="font-size:40px;">🏢</div>
-          <h2 style="margin:10px 0 6px;">IT Office Module</h2>
-          <p style="color:var(--muted);font-size:14px;">Ready for office tasks, vendor quotes, renewals & daily operations.</p>
+          <h2 style="margin:10px 0 6px;">Offices & Equipment</h2>
+          <p style="color:var(--muted);font-size:14px;">Office layouts, office holders & assigned IT equipment.</p>
         </div>
       </section>
 
@@ -1083,11 +1083,11 @@
       document.getElementById('backHubBtn').style.display = (tab === 'hub') ? 'none' : 'inline-block';
 
       const titles = {
-        hub: ['IT Department Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v4`],
-        budget: ['MAZ IT Budget 2027–28', 'FY Mar 2027 – Feb 2028 • INR (₹)'],
+        hub: ['MZ IT Dept Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v1.0`],
+        budget: ['MZ IT Dept • Budget 2027–28', 'FY Mar 2027 – Feb 2028 • INR (₹)'],
         inventory: ['Inventory', 'IT Assets & Stock'],
-        kgs: ['KGs IT', 'Classroom & AV Support'],
-        office: ['Office IT', 'Systems & Operations'],
+        kgs: ['KGs (Khidmat Guzar)', 'Teachers & Assigned Devices'],
+        office: ['Offices', 'Layouts, Holders & Equipment'],
         settings: ['Settings & Passkey', 'Account & Google Sheet API'],
       };
       const [tTitle, tSub] = titles[tab] || titles.hub;
