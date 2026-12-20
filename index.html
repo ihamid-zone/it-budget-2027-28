@@ -540,7 +540,7 @@
 
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
         <button type="button" class="link-btn" onclick="openSettings()">⚙ Server & Passkey Setup</button>
-        <span style="font-size:11px;color:var(--muted);">v1.0</span>
+        <span style="font-size:11px;color:var(--muted);">v1.1</span>
       </div>
     </div>
   </div>
@@ -560,7 +560,7 @@
         <button class="nav-item active" data-tab="hub" onclick="switchTab('hub')">🏠 Dashboard</button>
         <button class="nav-item" data-tab="budget" onclick="switchTab('budget')">💰 Budget 2027–28</button>
         <button class="nav-item" data-tab="inventory" onclick="switchTab('inventory')">📦 Inventory</button>
-        <button class="nav-item" data-tab="kgs" onclick="switchTab('kgs')">🏫 KGs</button>
+        <button class="nav-item" data-tab="kgs" onclick="switchTab('kgs')">👥 Users (KG/STF)</button>
         <button class="nav-item" data-tab="office" onclick="switchTab('office')">🏢 Office</button>
       </div>
       <div>
@@ -576,7 +576,7 @@
           <button class="icon-btn" id="backHubBtn" style="display:none;" onclick="switchTab('hub')">← Hub</button>
           <div>
             <h1 id="pageTitle">IT Department Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
-            <div class="sub" id="pageSub">Mahad Al Zahra • v1.0</div>
+            <div class="sub" id="pageSub">Mahad Al Zahra • v1.1</div>
           </div>
         </div>
         <div class="hdr-actions">
@@ -636,23 +636,23 @@
           </div>
           <div class="hub-card" onclick="switchTab('kgs')">
             <div class="hub-left">
-              <div class="hub-ico" style="background:#fef3c7;">🏫</div>
+              <div class="hub-ico" style="background:#fef3c7;">👥</div>
               <div>
-                <h3>KGs (Khidmat Guzar)</h3>
-                <p>Teachers, assignments & IT devices</p>
+                <h3>Users (KG &amp; STF)</h3>
+                <p id="hubKgsSub">Khidmat Guzar &amp; Staff</p>
               </div>
             </div>
-            <span class="hub-pill soon">Setup</span>
+            <span class="hub-pill">Open →</span>
           </div>
           <div class="hub-card" onclick="switchTab('office')">
             <div class="hub-left">
               <div class="hub-ico" style="background:#B9E4E8;">🏢</div>
               <div>
                 <h3>Offices</h3>
-                <p>Office layouts, holders & equipment</p>
+                <p id="hubOfficesSub">Office layouts & holders</p>
               </div>
             </div>
-            <span class="hub-pill soon">Setup</span>
+            <span class="hub-pill">Open →</span>
           </div>
         </div>
       </section>
@@ -717,18 +717,52 @@
         </div>
       </section>
       <section id="tab_kgs" style="display:none;">
-        <div class="card" style="text-align:center;padding:36px 18px;">
-          <div style="font-size:40px;">🏫</div>
-          <h2 style="margin:10px 0 6px;">KGs (Khidmat Guzar)</h2>
-          <p style="color:var(--muted);font-size:14px;">Teachers directory, program roles & assigned IT devices.</p>
+        <div class="card">
+          <div class="grand-total">
+            <span class="stat-label" style="font-size:13px;">USERS DIRECTORY (KG &amp; STF)</span>
+            <span class="amt" id="kgsTotalCount">0</span>
+          </div>
+          <div class="summary-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="stat-box">
+              <div class="stat-label">Khidmat Guzar (KG)</div>
+              <div class="stat-val" style="color:var(--navy)" id="kgCatCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Staff (STF)</div>
+              <div class="stat-val" style="color:var(--primary)" id="stfCatCount">0</div>
+            </div>
+          </div>
         </div>
+        <div class="section-title">Category</div>
+        <div class="chip-row" style="margin-bottom:8px;">
+          <button class="filter-chip active" data-ucat="ALL" onclick="setKgCatFilter('ALL', this)">All Users</button>
+          <button class="filter-chip" data-ucat="Khidmat Guzar" onclick="setKgCatFilter('Khidmat Guzar', this)">Khidmat Guzar (KG)</button>
+          <button class="filter-chip" data-ucat="Staff" onclick="setKgCatFilter('Staff', this)">Staff (STF)</button>
+        </div>
+        <div class="section-title">Filter by Program</div>
+        <div class="h-scroll" id="kgProgramStrip"></div>
+        <div class="filters" style="margin-top:10px;">
+          <input type="text" id="kgSearchBox" class="search-input" placeholder="Search name, ID, role, phone, or office..." oninput="renderKgsList()" />
+        </div>
+        <div class="section-title">Users (<span id="kgFilteredCount">0</span>)</div>
+        <div id="kgsList" class="items-grid"></div>
       </section>
+
       <section id="tab_office" style="display:none;">
-        <div class="card" style="text-align:center;padding:36px 18px;">
-          <div style="font-size:40px;">🏢</div>
-          <h2 style="margin:10px 0 6px;">Offices & Equipment</h2>
-          <p style="color:var(--muted);font-size:14px;">Office layouts, office holders & assigned IT equipment.</p>
+        <div class="card">
+          <div class="grand-total" style="border-bottom:none;padding-bottom:0;">
+            <span class="stat-label" style="font-size:13px;">OFFICES & ROOMS</span>
+            <span class="amt" id="officesTotalCount">0</span>
+          </div>
         </div>
+        <div class="section-title">Filter by Floor / Program</div>
+        <div class="filters">
+          <input type="text" id="officeSearchBox" class="search-input" placeholder="Search office ID, name, floor, or holder..." oninput="renderOfficesList()" />
+          <div class="chip-row" id="officeFloorChips"></div>
+          <div class="chip-row" id="officeProgChips"></div>
+        </div>
+        <div class="section-title">Offices (<span id="officeFilteredCount">0</span>)</div>
+        <div id="officesList" class="items-grid"></div>
       </section>
 
       <!-- TAB: SETTINGS & PASSKEY -->
@@ -771,12 +805,14 @@
       <button class="bnav-btn active" data-tab="hub" onclick="switchTab('hub')"><span class="ico">🏠</span>Hub</button>
       <button class="bnav-btn" data-tab="budget" onclick="switchTab('budget')"><span class="ico">💰</span>Budget</button>
       <button class="bnav-btn" data-tab="inventory" onclick="switchTab('inventory')"><span class="ico">📦</span>Inventory</button>
-      <button class="bnav-btn" data-tab="kgs" onclick="switchTab('kgs')"><span class="ico">🏫</span>KGs</button>
+      <button class="bnav-btn" data-tab="kgs" onclick="switchTab('kgs')"><span class="ico">👥</span>Users</button>
       <button class="bnav-btn" data-tab="office" onclick="switchTab('office')"><span class="ico">🏢</span>Office</button>
     </nav>
   </div>
 
   <button class="fab" id="budgetFab" onclick="openForm()">+ Add Item</button>
+  <button class="fab" id="kgFab" onclick="openKgForm()">+ Add User</button>
+  <button class="fab" id="officeFab" onclick="openOfficeForm()">+ Add Office</button>
   <div class="toast" id="toast"></div>
 
   <!-- Server Connection Modal (accessible from Login screen) -->
@@ -889,6 +925,115 @@
     </div>
   </div>
 
+  <!-- Add / Edit User (KG / STF) Modal -->
+  <div class="modal" id="kgModal">
+    <div class="modal-body" style="max-width:620px;">
+      <div class="modal-header">
+        <h2 id="kgModalTitle">Add User</h2>
+        <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeKgForm()">✕ Close</button>
+      </div>
+      <input type="hidden" id="fKgOrigId" />
+      <div class="field row-2">
+        <div>
+          <label>User ID (auto if blank)</label>
+          <input type="text" id="fKgId" placeholder="KG-105 / STF-025" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="fKgCategory">
+            <option value="Khidmat Guzar">Khidmat Guzar (KG)</option>
+            <option value="Staff">Staff (STF)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="fKgName" placeholder="Full Name" />
+      </div>
+      <div class="field row-2">
+        <div>
+          <label>Program</label>
+          <select id="fKgProgram"></select>
+        </div>
+        <div>
+          <label>Role</label>
+          <input type="text" id="fKgRole" placeholder="e.g., Muhaffiz / Admin" />
+        </div>
+      </div>
+      <div class="field row-2">
+        <div>
+          <label>Phone / WhatsApp</label>
+          <input type="text" id="fKgPhone" placeholder="98XXXXXXXX" />
+        </div>
+        <div>
+          <label>Office</label>
+          <select id="fKgOffice"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="fKgStatus">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <input type="text" id="fKgNotes" placeholder="Optional notes" />
+      </div>
+      <button type="button" class="btn-primary" id="saveKgBtn" onclick="submitKgForm()">Save User</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Office Modal -->
+  <div class="modal" id="officeModal">
+    <div class="modal-body" style="max-width:620px;">
+      <div class="modal-header">
+        <h2 id="officeModalTitle">Add Office</h2>
+        <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeOfficeForm()">✕ Close</button>
+      </div>
+      <input type="hidden" id="fOffOrigId" />
+      <div class="field row-2">
+        <div>
+          <label>Office ID</label>
+          <input type="text" id="fOffId" placeholder="e.g., G24 / F1" />
+        </div>
+        <div>
+          <label>Program</label>
+          <select id="fOffProgram"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Office Name</label>
+        <input type="text" id="fOffName" placeholder="e.g., Tier A Office" />
+      </div>
+      <div class="field row-2">
+        <div>
+          <label>Floor / Building</label>
+          <input type="text" id="fOffFloor" placeholder="e.g., Ground Floor" />
+        </div>
+        <div>
+          <label>Office Holder (KG)</label>
+          <select id="fOffHolder"></select>
+        </div>
+      </div>
+      <div class="field row-2">
+        <div>
+          <label>Layout / Building Notes</label>
+          <input type="text" id="fOffLayout" placeholder="Mahad al-Zahra Building" />
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="fOffStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="saveOfficeBtn" onclick="submitOfficeForm()">Save Office</button>
+    </div>
+  </div>
+
   <script>
     const CACHE_KEY = 'MAZ_IT_BUDGET_2027_28_CACHE_V1';
     const CFG_KEY = 'MAZ_IT_BUDGET_CFG_V1';
@@ -905,10 +1050,16 @@
       itemsMaster: [],
       programs: [],
       budgetItems: [],
+      kgs: [],
+      offices: [],
       months: [],
       selectedProgFilter: 'ALL',
       headFilter: 'ALL',
       statusFilter: 'ALL',
+      kgProgFilter: 'ALL',
+      kgCatFilter: 'ALL',
+      officeFloorFilter: 'ALL',
+      officeProgFilter: 'ALL',
     };
 
     let formState = {
@@ -1023,6 +1174,8 @@
       state.user = null;
       document.getElementById('appLayout').classList.remove('active');
       document.getElementById('budgetFab').style.display = 'none';
+      document.getElementById('kgFab').style.display = 'none';
+      document.getElementById('officeFab').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
     }
 
@@ -1044,6 +1197,8 @@
           state.itemsMaster = parsed.itemsMaster || [];
           state.programs = parsed.programs || [];
           state.budgetItems = parsed.budgetItems || [];
+          state.kgs = parsed.kgs || [];
+          state.offices = parsed.offices || [];
           state.months = parsed.months || [];
           renderAll();
           setSyncBadge('Cached');
@@ -1080,13 +1235,15 @@
         el.classList.toggle('active', el.getAttribute('data-tab') === tab);
       });
       document.getElementById('budgetFab').style.display = (tab === 'budget') ? 'block' : 'none';
+      document.getElementById('kgFab').style.display = (tab === 'kgs') ? 'block' : 'none';
+      document.getElementById('officeFab').style.display = (tab === 'office') ? 'block' : 'none';
       document.getElementById('backHubBtn').style.display = (tab === 'hub') ? 'none' : 'inline-block';
 
       const titles = {
-        hub: ['MZ IT Dept Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v1.0`],
+        hub: ['MZ IT Dept Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v1.1`],
         budget: ['MZ IT Dept • Budget 2027–28', 'FY Mar 2027 – Feb 2028 • INR (₹)'],
         inventory: ['Inventory', 'IT Assets & Stock'],
-        kgs: ['KGs (Khidmat Guzar)', 'Teachers & Assigned Devices'],
+        kgs: ['Users (KG & STF)', 'Khidmat Guzar & Staff Directory'],
         office: ['Offices', 'Layouts, Holders & Equipment'],
         settings: ['Settings & Passkey', 'Account & Google Sheet API'],
       };
@@ -1106,6 +1263,8 @@
           itemsMaster: state.itemsMaster,
           programs: state.programs,
           budgetItems: state.budgetItems,
+          kgs: state.kgs,
+          offices: state.offices,
           months: state.months,
         }));
       } catch (e) {}
@@ -1129,6 +1288,8 @@
         state.itemsMaster = res.itemsMaster || [];
         state.programs = res.programs || [];
         state.budgetItems = res.budgetItems || [];
+        state.kgs = res.kgs || [];
+        state.offices = res.offices || [];
         state.months = res.months || [];
         saveCache();
         renderAll();
@@ -1144,6 +1305,8 @@
       renderProgramStrip();
       renderMonthStrip();
       renderList();
+      renderKgsSection();
+      renderOfficesSection();
     }
 
     function renderSummary() {
@@ -1168,6 +1331,10 @@
       document.getElementById('hubProposed').textContent = formatINR(proposed);
       document.getElementById('hubApproved').textContent = formatINR(approved);
       document.getElementById('hubBudgetSub').textContent = `${state.budgetItems.length} line items • ${formatINR(grand)}`;
+      const kgCnt = state.kgs.filter(k => (k.category || '').toLowerCase() !== 'staff').length;
+      const stfCnt = state.kgs.length - kgCnt;
+      document.getElementById('hubKgsSub').textContent = `${kgCnt} KG • ${stfCnt} STF`;
+      document.getElementById('hubOfficesSub').textContent = `${state.offices.length} Offices • Active`;
     }
 
     function renderProgramStrip() {
@@ -1585,6 +1752,347 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Save Budget Item';
+      }
+    }
+
+    // --- Users (KG & STF) Module ---
+    function getProgColor(code) {
+      const p = state.programs.find(x => x.initial === code);
+      return p ? (COLOR_MAP[p.color.toLowerCase()] || '#64748b') : '#64748b';
+    }
+
+    function setKgCatFilter(cat, btn) {
+      state.kgCatFilter = cat;
+      document.querySelectorAll('[data-ucat]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderKgsSection();
+    }
+
+    function renderKgsSection() {
+      const kgCnt = state.kgs.filter(k => (k.category || '').toLowerCase() !== 'staff').length;
+      const stfCnt = state.kgs.length - kgCnt;
+      document.getElementById('kgsTotalCount').textContent = state.kgs.length;
+      document.getElementById('kgCatCount').textContent = kgCnt;
+      document.getElementById('stfCatCount').textContent = stfCnt;
+
+      const strip = document.getElementById('kgProgramStrip');
+      const counts = {};
+      state.kgs.forEach(k => {
+        if (state.kgCatFilter !== 'ALL' && (k.category || 'Khidmat Guzar') !== state.kgCatFilter) return;
+        counts[k.program] = (counts[k.program] || 0) + 1;
+      });
+      const totalForCat = Object.values(counts).reduce((a, b) => a + b, 0);
+
+      let html = `<div class="prog-chip ${state.kgProgFilter === 'ALL' ? 'active' : ''}" onclick="setKgProgFilter('ALL')">
+        <div class="code">ALL</div><div class="p-amt">${totalForCat}</div>
+      </div>`;
+      state.programs.forEach(p => {
+        const hex = COLOR_MAP[p.color.toLowerCase()] || '#64748b';
+        html += `<div class="prog-chip ${state.kgProgFilter === p.initial ? 'active' : ''}" onclick="setKgProgFilter('${p.initial}')">
+          <div class="code"><span class="prog-dot" style="background:${hex}"></span>${p.initial}</div>
+          <div class="p-amt">${counts[p.initial] || 0}</div>
+        </div>`;
+      });
+      if (counts['Shared']) {
+        html += `<div class="prog-chip ${state.kgProgFilter === 'Shared' ? 'active' : ''}" onclick="setKgProgFilter('Shared')">
+          <div class="code">Shared</div><div class="p-amt">${counts['Shared']}</div>
+        </div>`;
+      }
+      strip.innerHTML = html;
+      renderKgsList();
+    }
+
+    function setKgProgFilter(code) {
+      state.kgProgFilter = code;
+      renderKgsSection();
+    }
+
+    function renderKgsList() {
+      const q = (document.getElementById('kgSearchBox').value || '').toLowerCase();
+      const officeMap = {};
+      state.offices.forEach(o => { officeMap[o.officeId] = o; });
+
+      const filtered = state.kgs.filter(k => {
+        if (state.kgCatFilter !== 'ALL' && (k.category || 'Khidmat Guzar') !== state.kgCatFilter) return false;
+        if (state.kgProgFilter !== 'ALL' && k.program !== state.kgProgFilter) return false;
+        if (q) {
+          const offName = (officeMap[k.officeId] && officeMap[k.officeId].officeName) || '';
+          const hay = `${k.kgId} ${k.fullName} ${k.category} ${k.role} ${k.phone} ${k.officeId} ${offName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('kgFilteredCount').textContent = filtered.length;
+      const el = document.getElementById('kgsList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state">No users match your filter.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(k => {
+        const off = officeMap[k.officeId];
+        const offLabel = k.officeId ? (off ? `${k.officeId} • ${off.officeName}` : k.officeId) : 'No Office';
+        const col = getProgColor(k.program);
+        const isStaff = (k.category || '').toLowerCase() === 'staff';
+        const typeShort = isStaff ? 'STF' : 'KG';
+        const typeStyle = isStaff ? 'background:#e5efe7;color:#124D1C;' : 'background:#fef3c7;color:#b45309;';
+        const cleanPhone = (k.phone || '').replace(/\D/g, '');
+        const phoneHtml = cleanPhone
+          ? `<a href="https://wa.me/${cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone}" target="_blank" style="color:var(--primary);text-decoration:none;font-weight:600;">📱 ${k.phone}</a>`
+          : `<span style="color:var(--muted);">${k.phone || '-'}</span>`;
+        const stBadge = k.status === 'Active' ? 'badge-approved' : 'badge-proposed';
+
+        return `<div class="item-card">
+          <div class="item-top">
+            <div>
+              <div class="item-title">${k.fullName}</div>
+              <div class="item-meta"><strong>${k.kgId}</strong> <span class="badge" style="${typeStyle}padding:1px 6px;">${typeShort}</span> • ${k.role || 'User'}</div>
+              <div class="item-meta">🏢 ${offLabel}</div>
+            </div>
+            <span class="badge" style="background:${col}20;color:${col};">${k.program || '-'}</span>
+          </div>
+          <div class="item-mid">
+            ${phoneHtml}
+            <span class="badge ${stBadge}">${k.status}</span>
+          </div>
+          <div class="item-actions">
+            <button class="btn-sm" onclick="editKg('${k.kgId}')">Edit</button>
+            <button class="btn-sm danger" onclick="deleteKgItem('${k.kgId}')">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openKgForm(kg) {
+      document.getElementById('kgModalTitle').textContent = kg ? `Edit ${kg.kgId}` : 'Add User (KG / STF)';
+      document.getElementById('fKgOrigId').value = kg ? kg.kgId : '';
+      document.getElementById('fKgId').value = kg ? kg.kgId : '';
+      document.getElementById('fKgId').readOnly = !!kg;
+      document.getElementById('fKgCategory').value = kg ? (kg.category || 'Khidmat Guzar') : 'Khidmat Guzar';
+      document.getElementById('fKgName').value = kg ? kg.fullName : '';
+      document.getElementById('fKgRole').value = kg ? kg.role : '';
+      document.getElementById('fKgPhone').value = kg ? kg.phone : '';
+      document.getElementById('fKgStatus').value = kg ? kg.status : 'Active';
+      document.getElementById('fKgNotes').value = kg ? kg.notes : '';
+
+      const progSel = document.getElementById('fKgProgram');
+      progSel.innerHTML = state.programs.map(p => `<option value="${p.initial}">${p.initial} - ${p.name}</option>`).join('')
+        + `<option value="Shared">Shared</option>`;
+      progSel.value = kg ? kg.program : (state.programs[0]?.initial || 'JT');
+
+      const offSel = document.getElementById('fKgOffice');
+      offSel.innerHTML = `<option value="">-- None --</option>` +
+        state.offices.map(o => `<option value="${o.officeId}">${o.officeId} - ${o.officeName}</option>`).join('');
+      offSel.value = kg ? kg.officeId : '';
+
+      document.getElementById('kgModal').classList.add('open');
+    }
+
+    function editKg(kgId) {
+      const kg = state.kgs.find(x => x.kgId === kgId);
+      if (kg) openKgForm(kg);
+    }
+
+    function closeKgForm() {
+      document.getElementById('kgModal').classList.remove('open');
+    }
+
+    async function submitKgForm() {
+      const fullName = document.getElementById('fKgName').value.trim();
+      if (!fullName) { showToast('Full Name is required'); return; }
+      const payload = {
+        kgId: document.getElementById('fKgOrigId').value || document.getElementById('fKgId').value.trim(),
+        fullName,
+        program: document.getElementById('fKgProgram').value,
+        category: document.getElementById('fKgCategory').value,
+        role: document.getElementById('fKgRole').value.trim(),
+        phone: document.getElementById('fKgPhone').value.trim(),
+        officeId: document.getElementById('fKgOffice').value,
+        status: document.getElementById('fKgStatus').value,
+        notes: document.getElementById('fKgNotes').value.trim(),
+      };
+      const btn = document.getElementById('saveKgBtn');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      try {
+        const saved = await apiPost('saveKg', payload);
+        const idx = state.kgs.findIndex(x => x.kgId === saved.kgId);
+        if (idx >= 0) state.kgs[idx] = saved; else state.kgs.push(saved);
+        saveCache();
+        closeKgForm();
+        renderAll();
+        showToast(`Saved ${saved.kgId}`);
+      } catch (err) {
+        showToast('Save failed: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save User';
+      }
+    }
+
+    async function deleteKgItem(kgId) {
+      if (!confirm(`Delete ${kgId}?`)) return;
+      try {
+        await apiPost('deleteKg', { kgId });
+        state.kgs = state.kgs.filter(x => x.kgId !== kgId);
+        saveCache();
+        renderAll();
+        showToast(`Deleted ${kgId}`);
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    // --- Offices Module ---
+    function renderOfficesSection() {
+      document.getElementById('officesTotalCount').textContent = state.offices.length;
+      const floors = [...new Set(state.offices.map(o => o.floorBuilding).filter(Boolean))];
+      document.getElementById('officeFloorChips').innerHTML =
+        `<button class="filter-chip ${state.officeFloorFilter === 'ALL' ? 'active' : ''}" onclick="setOfficeFloor('ALL')">All Floors</button>` +
+        floors.map(f => `<button class="filter-chip ${state.officeFloorFilter === f ? 'active' : ''}" onclick="setOfficeFloor('${f.replace(/'/g, "\\'")}')">${f}</button>`).join('');
+
+      const progs = [...new Set(state.offices.map(o => o.program).filter(Boolean))];
+      document.getElementById('officeProgChips').innerHTML =
+        `<button class="filter-chip ${state.officeProgFilter === 'ALL' ? 'active' : ''}" onclick="setOfficeProg('ALL')">All Programs</button>` +
+        progs.map(p => `<button class="filter-chip ${state.officeProgFilter === p ? 'active' : ''}" onclick="setOfficeProg('${p}')">${p}</button>`).join('');
+
+      renderOfficesList();
+    }
+
+    function setOfficeFloor(f) { state.officeFloorFilter = f; renderOfficesSection(); }
+    function setOfficeProg(p) { state.officeProgFilter = p; renderOfficesSection(); }
+
+    function renderOfficesList() {
+      const q = (document.getElementById('officeSearchBox').value || '').toLowerCase();
+      const kgMap = {};
+      const occupantsMap = {};
+      state.kgs.forEach(k => {
+        kgMap[k.kgId] = k;
+        if (k.officeId) {
+          if (!occupantsMap[k.officeId]) occupantsMap[k.officeId] = [];
+          occupantsMap[k.officeId].push(k);
+        }
+      });
+
+      const filtered = state.offices.filter(o => {
+        if (state.officeFloorFilter !== 'ALL' && o.floorBuilding !== state.officeFloorFilter) return false;
+        if (state.officeProgFilter !== 'ALL' && o.program !== state.officeProgFilter) return false;
+        if (q) {
+          const holderName = (kgMap[o.holderKgId] && kgMap[o.holderKgId].fullName) || '';
+          const hay = `${o.officeId} ${o.officeName} ${o.floorBuilding} ${o.program} ${o.holderKgId} ${holderName} ${o.layoutNotes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('officeFilteredCount').textContent = filtered.length;
+      const el = document.getElementById('officesList');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state">No offices match your filter.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(o => {
+        const holder = kgMap[o.holderKgId];
+        const holderText = holder ? `${holder.fullName} (${o.holderKgId})` : (o.holderKgId || 'Unassigned');
+        const occ = occupantsMap[o.officeId] || [];
+        const col = getProgColor(o.program);
+        const stBadge = o.status === 'Active' ? 'badge-approved' : 'badge-proposed';
+
+        return `<div class="item-card">
+          <div class="item-top">
+            <div>
+              <div class="item-title">${o.officeName}</div>
+              <div class="item-meta"><strong>${o.officeId}</strong> • ${o.floorBuilding || '-'}</div>
+              <div class="item-meta">👤 Holder: <strong>${holderText}</strong></div>
+              ${o.layoutNotes ? `<div class="item-meta">📍 ${o.layoutNotes}</div>` : ''}
+            </div>
+            <span class="badge" style="background:${col}20;color:${col};">${o.program || '-'}</span>
+          </div>
+          <div class="item-mid">
+            <span class="item-meta">👥 ${occ.length} User(s) seated</span>
+            <span class="badge ${stBadge}">${o.status}</span>
+          </div>
+          <div class="item-actions">
+            <button class="btn-sm" onclick="editOffice('${o.officeId}')">Edit</button>
+            <button class="btn-sm danger" onclick="deleteOfficeItem('${o.officeId}')">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openOfficeForm(off) {
+      document.getElementById('officeModalTitle').textContent = off ? `Edit ${off.officeId}` : 'Add Office';
+      document.getElementById('fOffOrigId').value = off ? off.officeId : '';
+      document.getElementById('fOffId').value = off ? off.officeId : '';
+      document.getElementById('fOffName').value = off ? off.officeName : '';
+      document.getElementById('fOffFloor').value = off ? off.floorBuilding : '';
+      document.getElementById('fOffLayout').value = off ? off.layoutNotes : '';
+      document.getElementById('fOffStatus').value = off ? off.status : 'Active';
+
+      const progSel = document.getElementById('fOffProgram');
+      progSel.innerHTML = state.programs.map(p => `<option value="${p.initial}">${p.initial} - ${p.name}</option>`).join('')
+        + `<option value="Shared">Shared</option>`;
+      progSel.value = off ? off.program : (state.programs[0]?.initial || 'JT');
+
+      const holderSel = document.getElementById('fOffHolder');
+      holderSel.innerHTML = `<option value="">-- Unassigned --</option>` +
+        state.kgs.map(k => `<option value="${k.kgId}">${k.kgId} - ${k.fullName}</option>`).join('');
+      holderSel.value = off ? off.holderKgId : '';
+
+      document.getElementById('officeModal').classList.add('open');
+    }
+
+    function editOffice(officeId) {
+      const off = state.offices.find(x => x.officeId === officeId);
+      if (off) openOfficeForm(off);
+    }
+
+    function closeOfficeForm() {
+      document.getElementById('officeModal').classList.remove('open');
+    }
+
+    async function submitOfficeForm() {
+      const officeId = document.getElementById('fOffId').value.trim();
+      const officeName = document.getElementById('fOffName').value.trim();
+      if (!officeId || !officeName) { showToast('Office ID & Name required'); return; }
+      const payload = {
+        origOfficeId: document.getElementById('fOffOrigId').value,
+        officeId,
+        officeName,
+        floorBuilding: document.getElementById('fOffFloor').value.trim(),
+        program: document.getElementById('fOffProgram').value,
+        holderKgId: document.getElementById('fOffHolder').value,
+        layoutNotes: document.getElementById('fOffLayout').value.trim(),
+        status: document.getElementById('fOffStatus').value,
+      };
+      const btn = document.getElementById('saveOfficeBtn');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      try {
+        const saved = await apiPost('saveOffice', payload);
+        const origId = payload.origOfficeId || saved.officeId;
+        const idx = state.offices.findIndex(x => x.officeId === origId);
+        if (idx >= 0) state.offices[idx] = saved; else state.offices.push(saved);
+        saveCache();
+        closeOfficeForm();
+        renderAll();
+        showToast(`Saved ${saved.officeId}`);
+      } catch (err) {
+        showToast('Save failed: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save Office';
+      }
+    }
+
+    async function deleteOfficeItem(officeId) {
+      if (!confirm(`Delete office ${officeId}?`)) return;
+      try {
+        await apiPost('deleteOffice', { officeId });
+        state.offices = state.offices.filter(x => x.officeId !== officeId);
+        saveCache();
+        renderAll();
+        showToast(`Deleted ${officeId}`);
+      } catch (err) {
+        showToast('Error: ' + err.message);
       }
     }
   </script>
