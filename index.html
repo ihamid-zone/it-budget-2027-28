@@ -135,23 +135,52 @@
     .nav-item.active { background: var(--accent); color: #0B1849; font-weight: 700; }
 
     .main-area {
+      position: relative;
       flex: 1;
       min-width: 0;
       padding: 12px;
       padding-top: calc(12px + env(safe-area-inset-top));
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+    .mz-watermark {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .mz-watermark img {
+      width: min(380px, 74vw);
+      height: auto;
+      filter: grayscale(100%) contrast(1.25) drop-shadow(1px 1px 0 rgba(255,255,255,0.75));
+      opacity: 0.065;
+      mix-blend-mode: multiply;
+      user-select: none;
+    }
+    .main-area > *:not(.mz-watermark) {
+      position: relative;
+      z-index: 1;
     }
 
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 14px;
+      right: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 12px 32px rgba(11, 24, 73, 0.16);
       display: flex;
+      align-items: center;
       justify-content: space-around;
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 8px;
       z-index: 45;
     }
     .bnav-btn {
@@ -159,17 +188,32 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       padding: 4px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
     }
-    .bnav-btn span.ico { font-size: 18px; }
+    .bnav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .bnav-btn.active { color: var(--primary); }
+    .bnav-hub {
+      flex: 0 0 64px;
+      margin-top: -18px;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      color: #fff !important;
+      border-radius: 22px;
+      padding: 9px 6px;
+      box-shadow: 0 8px 20px rgba(11, 24, 73, 0.28);
+      border: 3px solid var(--bg);
+    }
+    .bnav-hub.active {
+      background: linear-gradient(135deg, var(--primary), #1a6b28);
+      box-shadow: 0 8px 22px rgba(18, 77, 28, 0.38);
+    }
+    .bnav-hub svg { width: 22px; height: 22px; }
 
     header.top-bar {
       position: sticky;
@@ -187,7 +231,7 @@
     }
     header.top-bar h1 { margin: 0; font-size: 17px; font-weight: 700; }
     header.top-bar .sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
     .sync-pill {
       display: inline-block;
       font-size: 10px;
@@ -202,55 +246,78 @@
       background: rgba(255,255,255,0.16);
       border: none;
       color: #fff;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 8px 11px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
+    .icon-sq-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .icon-sq-btn svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* --- Hub Views --- */
     .hub-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 10px;
+      gap: 14px;
+      margin-top: 8px;
     }
     .hub-card {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 22px 18px;
       box-shadow: var(--shadow);
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      transition: transform 0.12s ease;
+      gap: 14px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .hub-card:active { transform: scale(0.99); }
-    .hub-card .hub-left { display: flex; align-items: center; gap: 14px; }
+    .hub-card:hover { border-color: var(--primary); }
+    .hub-card:active { transform: scale(0.98); }
+    .hub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
     .hub-ico {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      background: var(--primary-light);
+      background: linear-gradient(135deg, #e5efe7, #f5f7f2);
+      border: 1px solid var(--border);
     }
-    .hub-card h3 { margin: 0; font-size: 16px; }
-    .hub-card p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
-    .hub-pill {
+    .hub-ico svg { width: 28px; height: 28px; }
+    .hub-card h3 { margin: 0; font-size: 18px; color: var(--navy); }
+    .hub-card p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .hub-stat {
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 20px;
       background: var(--primary-light);
       color: var(--primary);
+      white-space: nowrap;
     }
-    .hub-pill.soon { background: #f1f5f9; color: var(--muted); }
+    .hub-stat.muted { background: #f1f5f9; color: var(--muted); }
 
     /* --- Common Cards & Budget UI --- */
     .card {
@@ -571,88 +638,100 @@
 
     <!-- Main Content -->
     <main class="main-area">
+      <div class="mz-watermark" aria-hidden="true">
+        <img src="./icon-512.png" alt="" />
+      </div>
+
       <header class="top-bar">
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="icon-btn" id="backHubBtn" style="display:none;" onclick="switchTab('hub')">← Hub</button>
           <div>
-            <h1 id="pageTitle">IT Department Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
+            <h1 id="pageTitle">MZ IT Dept Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
             <div class="sub" id="pageSub">Mahad Al Zahra • v1.1</div>
           </div>
         </div>
         <div class="hdr-actions">
-          <button class="icon-btn" onclick="switchTab('settings')" title="Settings & Passkey">⚙</button>
-          <button class="icon-btn" onclick="loadData()">↻ Sync</button>
+          <button class="icon-sq-btn" onclick="switchTab('settings')" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </button>
+          <button class="icon-sq-btn" onclick="loadData()" title="Sync" aria-label="Sync">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
         </div>
       </header>
 
       <!-- TAB: HUB -->
       <section id="tab_hub">
-        <div class="card">
-          <div class="grand-total">
-            <span class="stat-label" style="font-size:13px;">2027–28 IT BUDGET OVERVIEW</span>
-            <span class="amt" id="hubGrandTotal">₹0</span>
-          </div>
-          <div class="summary-grid">
-            <div class="stat-box">
-              <div class="stat-label">IT (OpEx)</div>
-              <div class="stat-val" style="color:var(--opex)" id="hubOpex">₹0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">IT-Setup (CapEx)</div>
-              <div class="stat-val" style="color:var(--capex)" id="hubCapex">₹0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Proposed</div>
-              <div class="stat-val" style="color:var(--proposed)" id="hubProposed">₹0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Approved</div>
-              <div class="stat-val" style="color:var(--approved)" id="hubApproved">₹0</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-title">Department Modules</div>
+        <div class="section-title" style="margin-top:4px;">Department Modules</div>
         <div class="hub-grid">
           <div class="hub-card" onclick="switchTab('budget')">
-            <div class="hub-left">
-              <div class="hub-ico">💰</div>
-              <div>
-                <h3>Budget 2027–28</h3>
-                <p id="hubBudgetSub">FY Mar 2027 – Feb 2028 • 7 Programs</p>
+            <div class="hub-card-top">
+              <div class="hub-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="3" fill="#E4B028" fill-opacity="0.22"/>
+                  <path d="M16 12h4"/>
+                  <circle cx="16" cy="12" r="1" fill="#124D1C"/>
+                  <path d="M6 9h5M6 13h3" stroke="#124D1C"/>
+                </svg>
               </div>
+              <span class="hub-stat" id="hubBudgetStat">₹0</span>
             </div>
-            <span class="hub-pill">Open →</span>
+            <div>
+              <h3>Budget 2027–28</h3>
+              <p id="hubBudgetSub">FY Mar 2027 – Feb 2028 • 7 Programs</p>
+            </div>
           </div>
+
           <div class="hub-card" onclick="switchTab('inventory')">
-            <div class="hub-left">
-              <div class="hub-ico" style="background:#e0f2fe;">📦</div>
-              <div>
-                <h3>Inventory</h3>
-                <p>IT assets, stock & assignments</p>
+            <div class="hub-card-top">
+              <div class="hub-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8l-9-4-9 4 9 4 9-4z" fill="#E4B028" fill-opacity="0.22"/>
+                  <path d="M3 8v8l9 4 9-4V8"/>
+                  <path d="M12 12v8" stroke="#124D1C"/>
+                </svg>
               </div>
+              <span class="hub-stat muted">Setup</span>
             </div>
-            <span class="hub-pill soon">Setup</span>
+            <div>
+              <h3>Inventory</h3>
+              <p>IT assets, stock &amp; device assignments</p>
+            </div>
           </div>
+
           <div class="hub-card" onclick="switchTab('kgs')">
-            <div class="hub-left">
-              <div class="hub-ico" style="background:#fef3c7;">👥</div>
-              <div>
-                <h3>Users (KG &amp; STF)</h3>
-                <p id="hubKgsSub">Khidmat Guzar &amp; Staff</p>
+            <div class="hub-card-top">
+              <div class="hub-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="8" r="3.5" fill="#E4B028" fill-opacity="0.22"/>
+                  <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/>
+                  <circle cx="17" cy="9" r="2.5" stroke="#124D1C"/>
+                  <path d="M16.5 14.5c2.2.4 4.5 1.8 4.5 4.5" stroke="#124D1C"/>
+                </svg>
               </div>
+              <span class="hub-stat" id="hubUsersStat">0</span>
             </div>
-            <span class="hub-pill">Open →</span>
+            <div>
+              <h3>Users (KG &amp; STF)</h3>
+              <p id="hubKgsSub">Khidmat Guzar &amp; Staff</p>
+            </div>
           </div>
+
           <div class="hub-card" onclick="switchTab('office')">
-            <div class="hub-left">
-              <div class="hub-ico" style="background:#B9E4E8;">🏢</div>
-              <div>
-                <h3>Offices</h3>
-                <p id="hubOfficesSub">Office layouts & holders</p>
+            <div class="hub-card-top">
+              <div class="hub-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2" fill="#E4B028" fill-opacity="0.22"/>
+                  <path d="M9 7h2M13 7h2M9 11h2M13 11h2" stroke="#124D1C"/>
+                  <path d="M10 21v-4h4v4"/>
+                </svg>
               </div>
+              <span class="hub-stat" id="hubOfficesStat">0</span>
             </div>
-            <span class="hub-pill">Open →</span>
+            <div>
+              <h3>Offices</h3>
+              <p id="hubOfficesSub">Office layouts, holders &amp; equipment</p>
+            </div>
           </div>
         </div>
       </section>
@@ -800,13 +879,28 @@
       </section>
     </main>
 
-    <!-- Mobile Bottom Nav -->
+    <!-- Floating Mobile Bottom Dock -->
     <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="hub" onclick="switchTab('hub')"><span class="ico">🏠</span>Hub</button>
-      <button class="bnav-btn" data-tab="budget" onclick="switchTab('budget')"><span class="ico">💰</span>Budget</button>
-      <button class="bnav-btn" data-tab="inventory" onclick="switchTab('inventory')"><span class="ico">📦</span>Inventory</button>
-      <button class="bnav-btn" data-tab="kgs" onclick="switchTab('kgs')"><span class="ico">👥</span>Users</button>
-      <button class="bnav-btn" data-tab="office" onclick="switchTab('office')"><span class="ico">🏢</span>Office</button>
+      <button class="bnav-btn" data-tab="budget" onclick="switchTab('budget')">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>
+        <span>Budget</span>
+      </button>
+      <button class="bnav-btn" data-tab="inventory" onclick="switchTab('inventory')">
+        <svg viewBox="0 0 24 24"><path d="M21 8l-9-4-9 4 9 4 9-4z"/><path d="M3 8v8l9 4 9-4V8"/></svg>
+        <span>Inventory</span>
+      </button>
+      <button class="bnav-btn bnav-hub active" data-tab="hub" onclick="switchTab('hub')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>HUB</span>
+      </button>
+      <button class="bnav-btn" data-tab="kgs" onclick="switchTab('kgs')">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/></svg>
+        <span>Users</span>
+      </button>
+      <button class="bnav-btn" data-tab="office" onclick="switchTab('office')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 21v-4h4v4"/></svg>
+        <span>Offices</span>
+      </button>
     </nav>
   </div>
 
@@ -1325,16 +1419,14 @@
       document.getElementById('proposedTotal').textContent = formatINR(proposed);
       document.getElementById('approvedTotal').textContent = formatINR(approved);
 
-      document.getElementById('hubGrandTotal').textContent = formatINR(grand);
-      document.getElementById('hubOpex').textContent = formatINR(opex);
-      document.getElementById('hubCapex').textContent = formatINR(capex);
-      document.getElementById('hubProposed').textContent = formatINR(proposed);
-      document.getElementById('hubApproved').textContent = formatINR(approved);
-      document.getElementById('hubBudgetSub').textContent = `${state.budgetItems.length} line items • ${formatINR(grand)}`;
+      document.getElementById('hubBudgetStat').textContent = formatINR(grand);
+      document.getElementById('hubBudgetSub').textContent = `${state.budgetItems.length} line items • FY 2027–28`;
       const kgCnt = state.kgs.filter(k => (k.category || '').toLowerCase() !== 'staff').length;
       const stfCnt = state.kgs.length - kgCnt;
+      document.getElementById('hubUsersStat').textContent = state.kgs.length;
       document.getElementById('hubKgsSub').textContent = `${kgCnt} KG • ${stfCnt} STF`;
-      document.getElementById('hubOfficesSub').textContent = `${state.offices.length} Offices • Active`;
+      document.getElementById('hubOfficesStat').textContent = state.offices.length;
+      document.getElementById('hubOfficesSub').textContent = `${state.offices.length} Offices • Layouts & Holders`;
     }
 
     function renderProgramStrip() {
