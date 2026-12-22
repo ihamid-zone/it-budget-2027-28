@@ -2639,8 +2639,8 @@
 
     function downloadCsv(title, cols, rows) {
       const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [cols.map(c => esc(c.label)).join(',')];
-      rows.forEach(r => lines.push(cols.map(c => esc(r[c.key])).join(',')));
+      const lines = [['"Sr No"', ...cols.map(c => esc(c.label))].join(',')];
+      rows.forEach((r, idx) => lines.push([esc(idx + 1), ...cols.map(c => esc(r[c.key]))].join(',')));
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2655,28 +2655,52 @@
 
     function openPrintReport(title, subtitle, cols, rows) {
       const now = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-      const ths = cols.map(c => `<th>${c.label}</th>`).join('');
-      const trs = rows.map(r => `<tr>${cols.map(c => `<td>${r[c.key] ?? ''}</td>`).join('')}</tr>`).join('');
+      const logoUrl = new URL('./icon-192.png', window.location.href).href;
+      const ths = `<th style="width:52px;text-align:center;">Sr No</th>` + cols.map(c => `<th>${c.label}</th>`).join('');
+      const trs = rows.map((r, idx) =>
+        `<tr><td style="text-align:center;font-weight:700;color:#546170;">${idx + 1}</td>${cols.map(c => `<td>${r[c.key] ?? ''}</td>`).join('')}</tr>`
+      ).join('');
       const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><title>${title}</title>
         <style>
-          body{font-family:Arial,sans-serif;margin:24px;color:#0B1849;}
-          .hdr{background:#0B1849;color:#fff;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;}
-          .hdr h1{margin:0;font-size:17px;} .hdr p{margin:3px 0 0;font-size:12px;opacity:.85;}
-          .meta{margin:12px 0;font-size:12px;color:#546170;display:flex;justify-content:space-between;}
-          table{width:100%;border-collapse:collapse;font-size:12px;}
-          th{background:#124D1C;color:#fff;text-align:left;padding:8px;border:1px solid #d6d9ce;}
-          td{padding:7px 8px;border:1px solid #d6d9ce;}
-          tr:nth-child(even){background:#f8faf8;}
-          .print-btn{background:#124D1C;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;}
-          @media print{.print-btn{display:none;}}
+          @page{size:A4;margin:14mm;}
+          *{box-sizing:border-box;}
+          body{font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:22px;color:#0B1849;background:#fff;}
+          .letterhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(135deg,#0B1849 0%,#124D1C 100%);color:#fff;border-radius:12px;border-bottom:4px solid #E4B028;}
+          .lh-left{display:flex;align-items:center;gap:14px;}
+          .lh-logo{width:54px;height:54px;border-radius:12px;background:#EBEDE3;padding:2px;object-fit:contain;}
+          .lh-org{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#E4B028;font-weight:700;}
+          .lh-dept{font-size:19px;font-weight:800;margin:2px 0;}
+          .lh-title{font-size:13px;opacity:0.9;}
+          .meta-bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;padding:8px 12px;background:#EBEDE3;border-radius:8px;font-size:12px;color:#0B1849;border-left:4px solid #124D1C;}
+          table{width:100%;border-collapse:collapse;font-size:11.5px;}
+          th{background:#0B1849;color:#fff;text-align:left;padding:9px 8px;border:1px solid #d6d9ce;font-weight:700;}
+          td{padding:7px 8px;border:1px solid #d6d9ce;vertical-align:top;}
+          tr:nth-child(even){background:#f8f9f5;}
+          .footer{margin-top:16px;padding-top:8px;border-top:1px solid #d6d9ce;display:flex;justify-content:space-between;font-size:10.5px;color:#546170;}
+          .print-btn{background:#E4B028;color:#0B1849;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:800;font-size:12px;}
+          @media print{body{padding:0;}.print-btn{display:none;}}
         </style></head><body>
-        <div class="hdr">
-          <div><h1>MZ IT Department • Mahad Al Zahra, Surat</h1><p>${title}</p></div>
+        <div class="letterhead">
+          <div class="lh-left">
+            <img class="lh-logo" src="${logoUrl}" alt="MZ IT Logo" />
+            <div>
+              <div class="lh-org">Mahad Al Zahra, Surat</div>
+              <div class="lh-dept">MZ IT Department</div>
+              <div class="lh-title">${title}</div>
+            </div>
+          </div>
           <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
         </div>
-        <div class="meta"><span>${subtitle}</span><span>Date: ${now} • Rows: ${rows.length}</span></div>
+        <div class="meta-bar">
+          <span><strong>Filter:</strong> ${subtitle}</span>
+          <span><strong>Date:</strong> ${now} &nbsp;|&nbsp; <strong>Total:</strong> ${rows.length}</span>
+        </div>
         <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
-        <script>setTimeout(()=>window.print(),350);<\/script></body></html>`;
+        <div class="footer">
+          <span>Generated by MZ IT Dept • Mahad Al Zahra, Surat</span>
+          <span>${now}</span>
+        </div>
+        <script>setTimeout(()=>window.print(),400);<\/script></body></html>`;
       const w = window.open('', '_blank');
       if (!w) { showToast('Please allow popups for PDF view'); return; }
       w.document.open();
@@ -2688,7 +2712,7 @@
       const header = `*MZ IT Department • Mahad Al Zahra, Surat*\n*${title}*\n_${subtitle}_ (${rows.length} records)\n`;
       const body = rows.map((r, i) => {
         const parts = cols.map(c => `${c.label}: ${r[c.key] ?? '-'}`).join(' | ');
-        return `${i + 1}. ${parts}`;
+        return `*Sr ${i + 1}.* ${parts}`;
       }).join('\n');
       const full = `${header}\n${body}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
