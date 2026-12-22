@@ -270,54 +270,93 @@
     /* --- Hub Views --- */
     .hub-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       margin-top: 8px;
     }
     .hub-card {
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 18px;
+      border-radius: 20px;
+      padding: 22px 14px;
       box-shadow: var(--shadow);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 152px;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .hub-card:hover { border-color: var(--primary); }
-    .hub-card:active { transform: scale(0.98); }
-    .hub-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .hub-card:active { transform: scale(0.97); }
     .hub-ico {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, #e5efe7, #f5f7f2);
       border: 1px solid var(--border);
     }
-    .hub-ico svg { width: 28px; height: 28px; }
-    .hub-card h3 { margin: 0; font-size: 18px; color: var(--navy); }
-    .hub-card p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .hub-stat {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: var(--primary-light);
-      color: var(--primary);
-      white-space: nowrap;
+    .hub-ico svg { width: 36px; height: 36px; }
+    .hub-card h3 { margin: 0; font-size: 16px; color: var(--navy); }
+    .hub-card p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .hub-stat.muted { background: #f1f5f9; color: var(--muted); }
+    .stat-playcard {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-playcard .sp-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .stat-playcard .sp-lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .user-table-wrap {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .user-row:last-child { border-bottom: none; }
+    .user-row-name {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #15803d;
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .wa-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* --- Common Cards & Budget UI --- */
     .card {
@@ -665,72 +704,60 @@
         <div class="section-title" style="margin-top:4px;">Department Modules</div>
         <div class="hub-grid">
           <div class="hub-card" onclick="switchTab('budget')">
-            <div class="hub-card-top">
-              <div class="hub-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="5" width="20" height="14" rx="3" fill="#E4B028" fill-opacity="0.22"/>
-                  <path d="M16 12h4"/>
-                  <circle cx="16" cy="12" r="1" fill="#124D1C"/>
-                  <path d="M6 9h5M6 13h3" stroke="#124D1C"/>
-                </svg>
-              </div>
-              <span class="hub-stat" id="hubBudgetStat">₹0</span>
+            <div class="hub-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3" fill="#E4B028" fill-opacity="0.22"/>
+                <path d="M16 12h4"/>
+                <circle cx="16" cy="12" r="1" fill="#124D1C"/>
+                <path d="M6 9h5M6 13h3" stroke="#124D1C"/>
+              </svg>
             </div>
             <div>
               <h3>Budget 2027–28</h3>
-              <p id="hubBudgetSub">FY Mar 2027 – Feb 2028 • 7 Programs</p>
+              <p>FY Mar 2027 – Feb 2028</p>
             </div>
           </div>
 
           <div class="hub-card" onclick="switchTab('inventory')">
-            <div class="hub-card-top">
-              <div class="hub-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 8l-9-4-9 4 9 4 9-4z" fill="#E4B028" fill-opacity="0.22"/>
-                  <path d="M3 8v8l9 4 9-4V8"/>
-                  <path d="M12 12v8" stroke="#124D1C"/>
-                </svg>
-              </div>
-              <span class="hub-stat muted">Setup</span>
+            <div class="hub-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8l-9-4-9 4 9 4 9-4z" fill="#E4B028" fill-opacity="0.22"/>
+                <path d="M3 8v8l9 4 9-4V8"/>
+                <path d="M12 12v8" stroke="#124D1C"/>
+              </svg>
             </div>
             <div>
               <h3>Inventory</h3>
-              <p>IT assets, stock &amp; device assignments</p>
+              <p>Assets &amp; Stock</p>
             </div>
           </div>
 
           <div class="hub-card" onclick="switchTab('kgs')">
-            <div class="hub-card-top">
-              <div class="hub-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="9" cy="8" r="3.5" fill="#E4B028" fill-opacity="0.22"/>
-                  <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/>
-                  <circle cx="17" cy="9" r="2.5" stroke="#124D1C"/>
-                  <path d="M16.5 14.5c2.2.4 4.5 1.8 4.5 4.5" stroke="#124D1C"/>
-                </svg>
-              </div>
-              <span class="hub-stat" id="hubUsersStat">0</span>
+            <div class="hub-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3.5" fill="#E4B028" fill-opacity="0.22"/>
+                <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/>
+                <circle cx="17" cy="9" r="2.5" stroke="#124D1C"/>
+                <path d="M16.5 14.5c2.2.4 4.5 1.8 4.5 4.5" stroke="#124D1C"/>
+              </svg>
             </div>
             <div>
-              <h3>Users (KG &amp; STF)</h3>
-              <p id="hubKgsSub">Khidmat Guzar &amp; Staff</p>
+              <h3>Users</h3>
+              <p>Khidmat Guzar &amp; Staff</p>
             </div>
           </div>
 
           <div class="hub-card" onclick="switchTab('office')">
-            <div class="hub-card-top">
-              <div class="hub-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="3" width="16" height="18" rx="2" fill="#E4B028" fill-opacity="0.22"/>
-                  <path d="M9 7h2M13 7h2M9 11h2M13 11h2" stroke="#124D1C"/>
-                  <path d="M10 21v-4h4v4"/>
-                </svg>
-              </div>
-              <span class="hub-stat" id="hubOfficesStat">0</span>
+            <div class="hub-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0B1849" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2" fill="#E4B028" fill-opacity="0.22"/>
+                <path d="M9 7h2M13 7h2M9 11h2M13 11h2" stroke="#124D1C"/>
+                <path d="M10 21v-4h4v4"/>
+              </svg>
             </div>
             <div>
               <h3>Offices</h3>
-              <p id="hubOfficesSub">Office layouts, holders &amp; equipment</p>
+              <p>Buildings, Holders &amp; Rooms</p>
             </div>
           </div>
         </div>
@@ -823,20 +850,35 @@
         <div class="filters" style="margin-top:10px;">
           <input type="text" id="kgSearchBox" class="search-input" placeholder="Search name, ID, role, phone, or office..." oninput="renderKgsList()" />
         </div>
-        <div class="section-title">Users (<span id="kgFilteredCount">0</span>)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;">
+          <div class="section-title" style="margin:0;">Users (<span id="kgFilteredCount">0</span>)</div>
+          <div class="chip-row">
+            <button class="filter-chip active" id="viewGridBtn" onclick="setUserView('grid')">Grid</button>
+            <button class="filter-chip" id="viewListBtn" onclick="setUserView('list')">List</button>
+          </div>
+        </div>
         <div id="kgsList" class="items-grid"></div>
       </section>
 
       <section id="tab_office" style="display:none;">
-        <div class="card">
-          <div class="grand-total" style="border-bottom:none;padding-bottom:0;">
-            <span class="stat-label" style="font-size:13px;">OFFICES & ROOMS</span>
-            <span class="amt" id="officesTotalCount">0</span>
+        <div class="stats-3">
+          <div class="stat-playcard">
+            <div class="sp-val" id="officesTotalCount">0</div>
+            <div class="sp-lbl">Total Offices</div>
+          </div>
+          <div class="stat-playcard">
+            <div class="sp-val" style="color:var(--approved);" id="officesOccupiedCount">0</div>
+            <div class="sp-lbl">Occupied</div>
+          </div>
+          <div class="stat-playcard">
+            <div class="sp-val" style="color:var(--proposed);" id="officesVacantCount">0</div>
+            <div class="sp-lbl">Vacant</div>
           </div>
         </div>
-        <div class="section-title">Filter by Floor / Program</div>
+        <div class="section-title">Filter by Building / Floor / Program</div>
         <div class="filters">
-          <input type="text" id="officeSearchBox" class="search-input" placeholder="Search office ID, name, floor, or holder..." oninput="renderOfficesList()" />
+          <input type="text" id="officeSearchBox" class="search-input" placeholder="Search office ID, name, building, or holder..." oninput="renderOfficesList()" />
+          <div class="chip-row" id="officeBuildingChips"></div>
           <div class="chip-row" id="officeFloorChips"></div>
           <div class="chip-row" id="officeProgChips"></div>
         </div>
@@ -1113,8 +1155,12 @@
       </div>
       <div class="field row-2">
         <div>
-          <label>Layout / Building Notes</label>
-          <input type="text" id="fOffLayout" placeholder="Mahad al-Zahra Building" />
+          <label>Building</label>
+          <select id="fOffLayout">
+            <option value="Mahad al Zahra">Mahad al Zahra</option>
+            <option value="Utility Building">Utility Building</option>
+            <option value="Nuzul ul Barakat">Nuzul ul Barakat</option>
+          </select>
         </div>
         <div>
           <label>Status</label>
@@ -1125,6 +1171,18 @@
         </div>
       </div>
       <button type="button" class="btn-primary" id="saveOfficeBtn" onclick="submitOfficeForm()">Save Office</button>
+    </div>
+  </div>
+
+  <!-- User Detail Popup -->
+  <div class="modal" id="userDetailModal">
+    <div class="modal-body" style="min-height:auto;margin-top:40px;border-radius:16px;max-width:480px;">
+      <div class="modal-header">
+        <h2 id="udName">User Details</h2>
+        <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeUserDetail()">✕</button>
+      </div>
+      <div id="udBody" style="font-size:14px;line-height:1.7;"></div>
+      <div class="item-actions" style="margin-top:16px;" id="udActions"></div>
     </div>
   </div>
 
@@ -1152,6 +1210,8 @@
       statusFilter: 'ALL',
       kgProgFilter: 'ALL',
       kgCatFilter: 'ALL',
+      userView: 'grid',
+      officeBuildingFilter: 'ALL',
       officeFloorFilter: 'ALL',
       officeProgFilter: 'ALL',
     };
@@ -1418,15 +1478,6 @@
       document.getElementById('capexTotal').textContent = formatINR(capex);
       document.getElementById('proposedTotal').textContent = formatINR(proposed);
       document.getElementById('approvedTotal').textContent = formatINR(approved);
-
-      document.getElementById('hubBudgetStat').textContent = formatINR(grand);
-      document.getElementById('hubBudgetSub').textContent = `${state.budgetItems.length} line items • FY 2027–28`;
-      const kgCnt = state.kgs.filter(k => (k.category || '').toLowerCase() !== 'staff').length;
-      const stfCnt = state.kgs.length - kgCnt;
-      document.getElementById('hubUsersStat').textContent = state.kgs.length;
-      document.getElementById('hubKgsSub').textContent = `${kgCnt} KG • ${stfCnt} STF`;
-      document.getElementById('hubOfficesStat').textContent = state.offices.length;
-      document.getElementById('hubOfficesSub').textContent = `${state.offices.length} Offices • Layouts & Holders`;
     }
 
     function renderProgramStrip() {
@@ -1899,6 +1950,52 @@
       renderKgsSection();
     }
 
+    function setUserView(mode) {
+      state.userView = mode;
+      document.getElementById('viewGridBtn').classList.toggle('active', mode === 'grid');
+      document.getElementById('viewListBtn').classList.toggle('active', mode === 'list');
+      renderKgsList();
+    }
+
+    function getWaUrl(phone) {
+      const clean = (phone || '').replace(/\D/g, '');
+      if (!clean || clean.length < 7) return '';
+      return `https://wa.me/${clean.length === 10 ? '91' + clean : clean}`;
+    }
+
+    const WA_SVG = `<svg viewBox="0 0 24 24"><path d="M12.03 2a9.97 9.97 0 0 0-8.6 15.02L2 22l5.12-1.34A10 10 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.7-.17 1.38z"/></svg>`;
+
+    function openUserDetail(kgId) {
+      const k = state.kgs.find(x => x.kgId === kgId);
+      if (!k) return;
+      const off = state.offices.find(o => o.officeId === k.officeId);
+      const offLabel = k.officeId ? (off ? `${k.officeId} • ${off.officeName}` : k.officeId) : 'No Office';
+      const waUrl = getWaUrl(k.phone);
+      const cleanPhone = (k.phone || '').replace(/\D/g, '');
+
+      document.getElementById('udName').textContent = k.fullName;
+      document.getElementById('udBody').innerHTML = `
+        <div><strong>ID:</strong> ${k.kgId} (${k.category || 'Khidmat Guzar'})</div>
+        <div><strong>Program:</strong> ${k.program || '-'}</div>
+        <div><strong>Role:</strong> ${k.role || '-'}</div>
+        <div><strong>Office:</strong> ${offLabel}</div>
+        <div><strong>Phone:</strong> ${k.phone || '-'}</div>
+        <div><strong>Status:</strong> ${k.status}</div>
+        ${k.notes ? `<div><strong>Notes:</strong> ${k.notes}</div>` : ''}
+      `;
+      document.getElementById('udActions').innerHTML = `
+        ${waUrl ? `<a class="btn-sm" style="background:#dcfce7;color:#15803d;text-align:center;text-decoration:none;" href="${waUrl}" target="_blank">WhatsApp</a>` : ''}
+        ${cleanPhone ? `<a class="btn-sm" style="text-align:center;text-decoration:none;" href="tel:${cleanPhone}">Call</a>` : ''}
+        <button class="btn-sm" onclick="closeUserDetail();editKg('${k.kgId}')">Edit</button>
+        <button class="btn-sm danger" onclick="closeUserDetail();deleteKgItem('${k.kgId}')">Delete</button>
+      `;
+      document.getElementById('userDetailModal').classList.add('open');
+    }
+
+    function closeUserDetail() {
+      document.getElementById('userDetailModal').classList.remove('open');
+    }
+
     function renderKgsList() {
       const q = (document.getElementById('kgSearchBox').value || '').toLowerCase();
       const officeMap = {};
@@ -1918,10 +2015,24 @@
       document.getElementById('kgFilteredCount').textContent = filtered.length;
       const el = document.getElementById('kgsList');
       if (!filtered.length) {
+        el.className = 'items-grid';
         el.innerHTML = `<div class="empty-state">No users match your filter.</div>`;
         return;
       }
 
+      if (state.userView === 'list') {
+        el.className = 'user-table-wrap';
+        el.innerHTML = filtered.map(k => {
+          const waUrl = getWaUrl(k.phone);
+          return `<div class="user-row">
+            <div class="user-row-name" onclick="openUserDetail('${k.kgId}')">${k.fullName}</div>
+            ${waUrl ? `<a class="wa-btn" href="${waUrl}" target="_blank" title="WhatsApp ${k.phone}">${WA_SVG}</a>` : ''}
+          </div>`;
+        }).join('');
+        return;
+      }
+
+      el.className = 'items-grid';
       el.innerHTML = filtered.map(k => {
         const off = officeMap[k.officeId];
         const offLabel = k.officeId ? (off ? `${k.officeId} • ${off.officeName}` : k.officeId) : 'No Office';
@@ -1929,16 +2040,16 @@
         const isStaff = (k.category || '').toLowerCase() === 'staff';
         const typeShort = isStaff ? 'STF' : 'KG';
         const typeStyle = isStaff ? 'background:#e5efe7;color:#124D1C;' : 'background:#fef3c7;color:#b45309;';
-        const cleanPhone = (k.phone || '').replace(/\D/g, '');
-        const phoneHtml = cleanPhone
-          ? `<a href="https://wa.me/${cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone}" target="_blank" style="color:var(--primary);text-decoration:none;font-weight:600;">📱 ${k.phone}</a>`
+        const waUrl = getWaUrl(k.phone);
+        const phoneHtml = waUrl
+          ? `<a href="${waUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;color:#15803d;text-decoration:none;font-weight:700;"><span class="wa-btn" style="width:26px;height:26px;border-radius:7px;">${WA_SVG}</span>${k.phone}</a>`
           : `<span style="color:var(--muted);">${k.phone || '-'}</span>`;
         const stBadge = k.status === 'Active' ? 'badge-approved' : 'badge-proposed';
 
         return `<div class="item-card">
           <div class="item-top">
             <div>
-              <div class="item-title">${k.fullName}</div>
+              <div class="item-title" style="cursor:pointer;" onclick="openUserDetail('${k.kgId}')">${k.fullName}</div>
               <div class="item-meta"><strong>${k.kgId}</strong> <span class="badge" style="${typeStyle}padding:1px 6px;">${typeShort}</span> • ${k.role || 'User'}</div>
               <div class="item-meta">🏢 ${offLabel}</div>
             </div>
@@ -2035,8 +2146,43 @@
     }
 
     // --- Offices Module ---
+    const MAIN_BUILDINGS = ['Mahad al Zahra', 'Utility Building', 'Nuzul ul Barakat'];
+
+    function normalizeBuilding(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('mahad')) return 'Mahad al Zahra';
+      if (s.includes('utility')) return 'Utility Building';
+      if (s.includes('nuzul')) return 'Nuzul ul Barakat';
+      return String(raw || '').trim() || 'Other';
+    }
+
+    function isOfficeVacant(o, occupantsMap) {
+      const h = String(o.holderKgId || '').trim().toLowerCase();
+      const noHolder = !h || h === '-' || h === 'vacant' || h === 'unassigned' || h === 'none';
+      const occ = (occupantsMap[o.officeId] || []).length;
+      return noHolder && occ === 0;
+    }
+
     function renderOfficesSection() {
-      document.getElementById('officesTotalCount').textContent = state.offices.length;
+      const occupantsMap = {};
+      state.kgs.forEach(k => {
+        if (k.officeId) {
+          if (!occupantsMap[k.officeId]) occupantsMap[k.officeId] = [];
+          occupantsMap[k.officeId].push(k);
+        }
+      });
+
+      const total = state.offices.length;
+      const vacant = state.offices.filter(o => isOfficeVacant(o, occupantsMap)).length;
+      const occupied = total - vacant;
+      document.getElementById('officesTotalCount').textContent = total;
+      document.getElementById('officesOccupiedCount').textContent = occupied;
+      document.getElementById('officesVacantCount').textContent = vacant;
+
+      document.getElementById('officeBuildingChips').innerHTML =
+        `<button class="filter-chip ${state.officeBuildingFilter === 'ALL' ? 'active' : ''}" onclick="setOfficeBuilding('ALL')">All Buildings</button>` +
+        MAIN_BUILDINGS.map(b => `<button class="filter-chip ${state.officeBuildingFilter === b ? 'active' : ''}" onclick="setOfficeBuilding('${b}')">${b}</button>`).join('');
+
       const floors = [...new Set(state.offices.map(o => o.floorBuilding).filter(Boolean))];
       document.getElementById('officeFloorChips').innerHTML =
         `<button class="filter-chip ${state.officeFloorFilter === 'ALL' ? 'active' : ''}" onclick="setOfficeFloor('ALL')">All Floors</button>` +
@@ -2050,6 +2196,7 @@
       renderOfficesList();
     }
 
+    function setOfficeBuilding(b) { state.officeBuildingFilter = b; renderOfficesSection(); }
     function setOfficeFloor(f) { state.officeFloorFilter = f; renderOfficesSection(); }
     function setOfficeProg(p) { state.officeProgFilter = p; renderOfficesSection(); }
 
@@ -2066,11 +2213,13 @@
       });
 
       const filtered = state.offices.filter(o => {
+        const bld = normalizeBuilding(o.layoutNotes);
+        if (state.officeBuildingFilter !== 'ALL' && bld !== state.officeBuildingFilter) return false;
         if (state.officeFloorFilter !== 'ALL' && o.floorBuilding !== state.officeFloorFilter) return false;
         if (state.officeProgFilter !== 'ALL' && o.program !== state.officeProgFilter) return false;
         if (q) {
           const holderName = (kgMap[o.holderKgId] && kgMap[o.holderKgId].fullName) || '';
-          const hay = `${o.officeId} ${o.officeName} ${o.floorBuilding} ${o.program} ${o.holderKgId} ${holderName} ${o.layoutNotes}`.toLowerCase();
+          const hay = `${o.officeId} ${o.officeName} ${o.floorBuilding} ${bld} ${o.program} ${o.holderKgId} ${holderName}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2084,25 +2233,27 @@
       }
 
       el.innerHTML = filtered.map(o => {
+        const bld = normalizeBuilding(o.layoutNotes);
         const holder = kgMap[o.holderKgId];
-        const holderText = holder ? `${holder.fullName} (${o.holderKgId})` : (o.holderKgId || 'Unassigned');
+        const holderText = holder ? `${holder.fullName} (${o.holderKgId})` : (o.holderKgId || 'Vacant');
         const occ = occupantsMap[o.officeId] || [];
+        const vacant = isOfficeVacant(o, occupantsMap);
         const col = getProgColor(o.program);
-        const stBadge = o.status === 'Active' ? 'badge-approved' : 'badge-proposed';
+        const stBadge = vacant ? 'badge-proposed' : 'badge-approved';
 
         return `<div class="item-card">
           <div class="item-top">
             <div>
               <div class="item-title">${o.officeName}</div>
               <div class="item-meta"><strong>${o.officeId}</strong> • ${o.floorBuilding || '-'}</div>
+              <div class="item-meta">🏢 ${bld}</div>
               <div class="item-meta">👤 Holder: <strong>${holderText}</strong></div>
-              ${o.layoutNotes ? `<div class="item-meta">📍 ${o.layoutNotes}</div>` : ''}
             </div>
             <span class="badge" style="background:${col}20;color:${col};">${o.program || '-'}</span>
           </div>
           <div class="item-mid">
             <span class="item-meta">👥 ${occ.length} User(s) seated</span>
-            <span class="badge ${stBadge}">${o.status}</span>
+            <span class="badge ${stBadge}">${vacant ? 'Vacant' : 'Occupied'}</span>
           </div>
           <div class="item-actions">
             <button class="btn-sm" onclick="editOffice('${o.officeId}')">Edit</button>
@@ -2118,7 +2269,7 @@
       document.getElementById('fOffId').value = off ? off.officeId : '';
       document.getElementById('fOffName').value = off ? off.officeName : '';
       document.getElementById('fOffFloor').value = off ? off.floorBuilding : '';
-      document.getElementById('fOffLayout').value = off ? off.layoutNotes : '';
+      document.getElementById('fOffLayout').value = off ? normalizeBuilding(off.layoutNotes) : 'Mahad al Zahra';
       document.getElementById('fOffStatus').value = off ? off.status : 'Active';
 
       const progSel = document.getElementById('fOffProgram');
