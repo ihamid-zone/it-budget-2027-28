@@ -1208,6 +1208,17 @@
         <label>Select Columns to Include</label>
         <div id="expColsGrid" class="chip-row" style="gap:8px;"></div>
       </div>
+      <div class="field" id="expRowsBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="margin:0;">Select Records (<span id="expSelCount">0</span>)</label>
+          <div class="chip-row">
+            <button type="button" class="filter-chip" style="padding:3px 10px;" onclick="selectAllExportRows(true)">All</button>
+            <button type="button" class="filter-chip" style="padding:3px 10px;" onclick="selectAllExportRows(false)">None</button>
+          </div>
+        </div>
+        <input type="text" id="expRowSearch" placeholder="Filter records to pick..." oninput="renderExportRowsList()" style="margin-bottom:6px;padding:8px 10px;font-size:13px;" />
+        <div id="expRowsList" style="max-height:190px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:#fff;padding:4px 8px;"></div>
+      </div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
         <button type="button" class="btn-primary" style="margin-top:0;" onclick="runExport('csv')">⬇ Download Excel (CSV)</button>
         <button type="button" class="btn-primary" style="margin-top:0;background:var(--navy);" onclick="runExport('pdf')">🖨 Save as PDF / Print</button>
@@ -2480,13 +2491,16 @@
         ];
         rows = raw.map(o => {
           const h = kgMap[o.holderKgId];
+          const hName = h ? h.fullName : (o.holderKgId || 'Vacant');
           return {
+            _selected: true,
+            _label: `${o.officeId} • ${o.officeName} (${hName})`,
             officeId: o.officeId,
             officeName: o.officeName,
             building: normalizeBuilding(o.layoutNotes),
             floor: o.floorBuilding || '-',
             program: o.program || '-',
-            holderName: h ? h.fullName : (o.holderKgId || 'Vacant'),
+            holderName: hName,
             holderPhone: h ? (h.phone || '-') : '-',
             status: isOfficeVacant(o, occMap) ? 'Vacant' : 'Occupied',
           };
@@ -2509,6 +2523,8 @@
         rows = raw.map(k => {
           const off = officeMap[k.officeId];
           return {
+            _selected: true,
+            _label: `${k.fullName} (${k.kgId} • ${k.program || '-'})`,
             kgId: k.kgId,
             fullName: k.fullName,
             category: k.category || 'Khidmat Guzar',
@@ -2534,6 +2550,8 @@
           { key: 'status', label: 'Status', on: true },
         ];
         rows = raw.map(it => ({
+          _selected: true,
+          _label: `${it.lineId} • ${it.itemName} (${it.splitSummary || '-'})`,
           lineId: it.lineId,
           budgetHead: it.budgetHead,
           itemName: it.itemName,
@@ -2549,8 +2567,44 @@
       exportState = { module, title, subtitle, cols, rows };
       document.getElementById('expTitle').textContent = title;
       document.getElementById('expMeta').textContent = `${rows.length} record(s) matched • ${subtitle}`;
+      document.getElementById('expRowSearch').value = '';
       renderExportCols();
+      renderExportRowsList();
       document.getElementById('exportModal').classList.add('open');
+    }
+
+    function renderExportRowsList() {
+      const q = (document.getElementById('expRowSearch').value || '').toLowerCase();
+      const selCnt = exportState.rows.filter(r => r._selected).length;
+      document.getElementById('expSelCount').textContent = `${selCnt} / ${exportState.rows.length}`;
+      const listEl = document.getElementById('expRowsList');
+      const items = exportState.rows
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => !q || r._label.toLowerCase().includes(q));
+      if (!items.length) {
+        listEl.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--muted);text-align:center;">No matching records</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(({ r, idx }) => `
+        <label style="display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--border);font-size:12px;font-weight:500;color:var(--text);cursor:pointer;margin:0;">
+          <input type="checkbox" ${r._selected ? 'checked' : ''} onchange="toggleExportRow(${idx})" style="width:16px;height:16px;flex:0 0 16px;" />
+          <span>${r._label}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleExportRow(idx) {
+      exportState.rows[idx]._selected = !exportState.rows[idx]._selected;
+      const selCnt = exportState.rows.filter(r => r._selected).length;
+      document.getElementById('expSelCount').textContent = `${selCnt} / ${exportState.rows.length}`;
+    }
+
+    function selectAllExportRows(val) {
+      const q = (document.getElementById('expRowSearch').value || '').toLowerCase();
+      exportState.rows.forEach(r => {
+        if (!q || r._label.toLowerCase().includes(q)) r._selected = val;
+      });
+      renderExportRowsList();
     }
 
     function renderExportCols() {
@@ -2570,15 +2624,16 @@
 
     function runExport(fmt) {
       const activeCols = exportState.cols.filter(c => c.on);
+      const selectedRows = exportState.rows.filter(r => r._selected);
       if (!activeCols.length) { showToast('Select at least 1 column'); return; }
-      if (!exportState.rows.length) { showToast('No records to export'); return; }
+      if (!selectedRows.length) { showToast('Select at least 1 record'); return; }
 
       if (fmt === 'csv') {
-        downloadCsv(exportState.title, activeCols, exportState.rows);
+        downloadCsv(exportState.title, activeCols, selectedRows);
       } else if (fmt === 'pdf') {
-        openPrintReport(exportState.title, exportState.subtitle, activeCols, exportState.rows);
+        openPrintReport(exportState.title, exportState.subtitle, activeCols, selectedRows);
       } else {
-        copyWhatsAppText(exportState.title, exportState.subtitle, activeCols, exportState.rows);
+        copyWhatsAppText(exportState.title, exportState.subtitle, activeCols, selectedRows);
       }
     }
 
