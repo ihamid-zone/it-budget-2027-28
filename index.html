@@ -630,7 +630,7 @@
         <img src="./icon-192.png" alt="MZ IT Logo" />
         <div>
           <h1>MZ IT Department</h1>
-          <p>Mahad Al Zahra • Sign in to continue</p>
+          <p>Mahad Al Zahra, Surat • Sign in to continue</p>
         </div>
       </div>
 
@@ -646,7 +646,7 @@
 
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
         <button type="button" class="link-btn" onclick="openSettings()">⚙ Server & Passkey Setup</button>
-        <span style="font-size:11px;color:var(--muted);">v1.1</span>
+        <span style="font-size:11px;color:var(--muted);">v1.2</span>
       </div>
     </div>
   </div>
@@ -660,7 +660,7 @@
           <img src="./icon-192.png" alt="MZ" />
           <div>
             <div class="title">MZ IT Dept</div>
-            <div class="sub" id="railUser">Admin</div>
+            <div class="sub" id="railUser">Mahad Al Zahra, Surat</div>
           </div>
         </div>
         <button class="nav-item active" data-tab="hub" onclick="switchTab('hub')">🏠 Dashboard</button>
@@ -686,7 +686,7 @@
           <button class="icon-btn" id="backHubBtn" style="display:none;" onclick="switchTab('hub')">← Hub</button>
           <div>
             <h1 id="pageTitle">MZ IT Dept Hub <span class="sync-pill" id="syncBadge">Init</span></h1>
-            <div class="sub" id="pageSub">Mahad Al Zahra • v1.1</div>
+            <div class="sub" id="pageSub">Mahad Al Zahra, Surat • v1.2</div>
           </div>
         </div>
         <div class="hdr-actions">
@@ -796,7 +796,13 @@
         <div class="section-title">Monthly Plan (Mar-27 – Feb-28)</div>
         <div class="h-scroll" id="monthStrip"></div>
 
-        <div class="section-title">Budget Line Items (<span id="itemCount">0</span>)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px;flex-wrap:wrap;">
+          <div class="section-title" style="margin:0;">Budget Line Items (<span id="itemCount">0</span>)</div>
+          <div class="chip-row">
+            <button class="filter-chip" onclick="openSummaryModal()" style="border-color:var(--navy);color:var(--navy);">📊 Summary</button>
+            <button class="filter-chip" onclick="openExportModal('budget')" style="border-color:var(--primary);color:var(--primary);">⬇ Export</button>
+          </div>
+        </div>
         <div class="filters">
           <input type="text" id="searchBox" class="search-input" placeholder="Search item, spec, or ID..." oninput="renderList()" />
           <div class="chip-row">
@@ -850,9 +856,10 @@
         <div class="filters" style="margin-top:10px;">
           <input type="text" id="kgSearchBox" class="search-input" placeholder="Search name, ID, role, phone, or office..." oninput="renderKgsList()" />
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;gap:8px;flex-wrap:wrap;">
           <div class="section-title" style="margin:0;">Users (<span id="kgFilteredCount">0</span>)</div>
           <div class="chip-row">
+            <button class="filter-chip" onclick="openExportModal('users')" style="border-color:var(--primary);color:var(--primary);">⬇ Export</button>
             <button class="filter-chip active" id="viewGridBtn" onclick="setUserView('grid')">Grid</button>
             <button class="filter-chip" id="viewListBtn" onclick="setUserView('list')">List</button>
           </div>
@@ -882,7 +889,10 @@
           <div class="chip-row" id="officeFloorChips"></div>
           <div class="chip-row" id="officeProgChips"></div>
         </div>
-        <div class="section-title">Offices (<span id="officeFilteredCount">0</span>)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+          <div class="section-title" style="margin:0;">Offices (<span id="officeFilteredCount">0</span>)</div>
+          <button class="filter-chip" onclick="openExportModal('offices')" style="border-color:var(--primary);color:var(--primary);">⬇ Export</button>
+        </div>
         <div id="officesList" class="items-grid"></div>
       </section>
 
@@ -1186,6 +1196,56 @@
     </div>
   </div>
 
+  <!-- Export & Report Modal -->
+  <div class="modal" id="exportModal">
+    <div class="modal-body" style="min-height:auto;margin-top:30px;border-radius:16px;max-width:520px;">
+      <div class="modal-header">
+        <h2 id="expTitle">Export &amp; Report</h2>
+        <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeExportModal()">✕</button>
+      </div>
+      <div id="expMeta" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></div>
+      <div class="field">
+        <label>Select Columns to Include</label>
+        <div id="expColsGrid" class="chip-row" style="gap:8px;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+        <button type="button" class="btn-primary" style="margin-top:0;" onclick="runExport('csv')">⬇ Download Excel (CSV)</button>
+        <button type="button" class="btn-primary" style="margin-top:0;background:var(--navy);" onclick="runExport('pdf')">🖨 Save as PDF / Print</button>
+        <button type="button" class="btn-primary" style="margin-top:0;background:#15803d;" onclick="runExport('wa')">📋 Copy for WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin & Masool Summary Reports Modal -->
+  <div class="modal" id="summaryReportModal">
+    <div class="modal-body" style="min-height:auto;margin-top:30px;border-radius:16px;max-width:560px;">
+      <div class="modal-header">
+        <h2>Budget Summary Reports</h2>
+        <button class="icon-btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeSummaryModal()">✕</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;">1. Program-Wise Sheet (Masool / Venue Admin)</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Includes Direct + Shared allocations for the selected program.</p>
+        <div class="field">
+          <select id="sumProgSelect"></select>
+        </div>
+        <div class="item-actions">
+          <button class="btn-sm" onclick="exportProgramSummary('csv')">Excel (CSV)</button>
+          <button class="btn-sm" onclick="exportProgramSummary('pdf')">PDF / Print</button>
+          <button class="btn-sm" onclick="exportProgramSummary('wa')">WhatsApp</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;">2. Main Admin Grand Matrix (All 7 Programs)</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Program × OpEx / CapEx totals + Proposed / Approved breakdown.</p>
+        <div class="item-actions">
+          <button class="btn-sm" onclick="exportGrandMatrix('csv')">Excel (CSV)</button>
+          <button class="btn-sm" onclick="exportGrandMatrix('pdf')">PDF / Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const CACHE_KEY = 'MAZ_IT_BUDGET_2027_28_CACHE_V1';
     const CFG_KEY = 'MAZ_IT_BUDGET_CFG_V1';
@@ -1394,12 +1454,12 @@
       document.getElementById('backHubBtn').style.display = (tab === 'hub') ? 'none' : 'inline-block';
 
       const titles = {
-        hub: ['MZ IT Dept Hub', `Welcome, ${state.user ? state.user.fullName : ''} • v1.1`],
-        budget: ['MZ IT Dept • Budget 2027–28', 'FY Mar 2027 – Feb 2028 • INR (₹)'],
-        inventory: ['Inventory', 'IT Assets & Stock'],
-        kgs: ['Users (KG & STF)', 'Khidmat Guzar & Staff Directory'],
-        office: ['Offices', 'Layouts, Holders & Equipment'],
-        settings: ['Settings & Passkey', 'Account & Google Sheet API'],
+        hub: ['MZ IT Dept Hub', `Mahad Al Zahra, Surat • v1.2`],
+        budget: ['MZ IT Dept • Budget 2027–28', 'Mahad Al Zahra, Surat • FY Mar 2027 – Feb 2028'],
+        inventory: ['Inventory', 'Mahad Al Zahra, Surat • IT Assets & Stock'],
+        kgs: ['Users (KG & STF)', 'Mahad Al Zahra, Surat • Directory'],
+        office: ['Offices', 'Mahad Al Zahra, Surat • Buildings & Holders'],
+        settings: ['Settings & Passkey', 'Mahad Al Zahra, Surat • Account & API'],
       };
       const [tTitle, tSub] = titles[tab] || titles.hub;
       document.getElementById('pageTitle').innerHTML = `${tTitle} <span class="sync-pill" id="syncBadge">${document.getElementById('syncBadge')?.textContent || 'Synced'}</span>`;
@@ -2337,6 +2397,339 @@
       } catch (err) {
         showToast('Error: ' + err.message);
       }
+    }
+
+    // --- Reports & Custom Exports (v1.2) ---
+    let exportState = { module: 'offices', title: '', subtitle: '', cols: [], rows: [] };
+
+    function getFilteredBudgetRows() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      return state.budgetItems.filter(it => {
+        if (state.headFilter !== 'ALL' && it.budgetHead !== state.headFilter) return false;
+        if (state.statusFilter !== 'ALL' && it.status !== state.statusFilter) return false;
+        if (state.selectedProgFilter !== 'ALL') {
+          if (!it.programSplit || !(state.selectedProgFilter in it.programSplit)) return false;
+        }
+        if (q) {
+          const hay = `${it.lineId} ${it.itemName} ${it.specNotes} ${it.splitSummary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredUsersRows() {
+      const q = (document.getElementById('kgSearchBox').value || '').toLowerCase();
+      const officeMap = {};
+      state.offices.forEach(o => { officeMap[o.officeId] = o; });
+      return state.kgs.filter(k => {
+        if (state.kgCatFilter !== 'ALL' && (k.category || 'Khidmat Guzar') !== state.kgCatFilter) return false;
+        if (state.kgProgFilter !== 'ALL' && k.program !== state.kgProgFilter) return false;
+        if (q) {
+          const offName = (officeMap[k.officeId] && officeMap[k.officeId].officeName) || '';
+          const hay = `${k.kgId} ${k.fullName} ${k.category} ${k.role} ${k.phone} ${k.officeId} ${offName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredOfficesRows() {
+      const q = (document.getElementById('officeSearchBox').value || '').toLowerCase();
+      const kgMap = {};
+      state.kgs.forEach(k => { kgMap[k.kgId] = k; });
+      return state.offices.filter(o => {
+        const bld = normalizeBuilding(o.layoutNotes);
+        if (state.officeBuildingFilter !== 'ALL' && bld !== state.officeBuildingFilter) return false;
+        if (state.officeFloorFilter !== 'ALL' && o.floorBuilding !== state.officeFloorFilter) return false;
+        if (state.officeProgFilter !== 'ALL' && o.program !== state.officeProgFilter) return false;
+        if (q) {
+          const holderName = (kgMap[o.holderKgId] && kgMap[o.holderKgId].fullName) || '';
+          const hay = `${o.officeId} ${o.officeName} ${o.floorBuilding} ${bld} ${o.program} ${o.holderKgId} ${holderName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function openExportModal(module) {
+      let cols = [];
+      let rows = [];
+      let title = '';
+      let subtitle = '';
+
+      if (module === 'offices') {
+        const kgMap = {};
+        const occMap = {};
+        state.kgs.forEach(k => {
+          kgMap[k.kgId] = k;
+          if (k.officeId) occMap[k.officeId] = (occMap[k.officeId] || 0) + 1;
+        });
+        const raw = getFilteredOfficesRows();
+        title = 'Offices & Holders Report';
+        subtitle = `Building: ${state.officeBuildingFilter} • Floor: ${state.officeFloorFilter} • Program: ${state.officeProgFilter}`;
+        cols = [
+          { key: 'officeId', label: 'Office ID', on: true },
+          { key: 'officeName', label: 'Office Name', on: true },
+          { key: 'building', label: 'Building', on: true },
+          { key: 'floor', label: 'Floor', on: true },
+          { key: 'program', label: 'Program', on: true },
+          { key: 'holderName', label: 'Holder Name', on: true },
+          { key: 'holderPhone', label: 'Holder Phone', on: true },
+          { key: 'status', label: 'Occupancy', on: false },
+        ];
+        rows = raw.map(o => {
+          const h = kgMap[o.holderKgId];
+          return {
+            officeId: o.officeId,
+            officeName: o.officeName,
+            building: normalizeBuilding(o.layoutNotes),
+            floor: o.floorBuilding || '-',
+            program: o.program || '-',
+            holderName: h ? h.fullName : (o.holderKgId || 'Vacant'),
+            holderPhone: h ? (h.phone || '-') : '-',
+            status: isOfficeVacant(o, occMap) ? 'Vacant' : 'Occupied',
+          };
+        });
+      } else if (module === 'users') {
+        const officeMap = {};
+        state.offices.forEach(o => { officeMap[o.officeId] = o; });
+        const raw = getFilteredUsersRows();
+        title = 'Users Directory (KG & STF)';
+        subtitle = `Category: ${state.kgCatFilter} • Program: ${state.kgProgFilter}`;
+        cols = [
+          { key: 'kgId', label: 'User ID', on: true },
+          { key: 'fullName', label: 'Full Name', on: true },
+          { key: 'category', label: 'Category', on: true },
+          { key: 'program', label: 'Program', on: true },
+          { key: 'role', label: 'Role', on: true },
+          { key: 'office', label: 'Office', on: true },
+          { key: 'phone', label: 'Phone / WhatsApp', on: true },
+        ];
+        rows = raw.map(k => {
+          const off = officeMap[k.officeId];
+          return {
+            kgId: k.kgId,
+            fullName: k.fullName,
+            category: k.category || 'Khidmat Guzar',
+            program: k.program || '-',
+            role: k.role || '-',
+            office: k.officeId ? (off ? `${k.officeId} (${off.officeName})` : k.officeId) : '-',
+            phone: k.phone || '-',
+          };
+        });
+      } else {
+        const raw = getFilteredBudgetRows();
+        title = 'IT Budget 2027–28 Extract';
+        subtitle = `Program: ${state.selectedProgFilter} • Head: ${state.headFilter} • Status: ${state.statusFilter}`;
+        cols = [
+          { key: 'lineId', label: 'ID', on: true },
+          { key: 'budgetHead', label: 'Budget Head', on: true },
+          { key: 'itemName', label: 'Item', on: true },
+          { key: 'specNotes', label: 'Specs / Notes', on: true },
+          { key: 'splitSummary', label: 'Program Split', on: true },
+          { key: 'qty', label: 'Qty', on: true },
+          { key: 'unitRate', label: 'Rate (INR)', on: true },
+          { key: 'annualTotal', label: 'Annual Total (INR)', on: true },
+          { key: 'status', label: 'Status', on: true },
+        ];
+        rows = raw.map(it => ({
+          lineId: it.lineId,
+          budgetHead: it.budgetHead,
+          itemName: it.itemName,
+          specNotes: it.specNotes || '-',
+          splitSummary: it.splitSummary || '-',
+          qty: it.qty,
+          unitRate: it.unitRate,
+          annualTotal: it.annualTotal,
+          status: it.status,
+        }));
+      }
+
+      exportState = { module, title, subtitle, cols, rows };
+      document.getElementById('expTitle').textContent = title;
+      document.getElementById('expMeta').textContent = `${rows.length} record(s) matched • ${subtitle}`;
+      renderExportCols();
+      document.getElementById('exportModal').classList.add('open');
+    }
+
+    function renderExportCols() {
+      document.getElementById('expColsGrid').innerHTML = exportState.cols.map((c, idx) =>
+        `<button type="button" class="filter-chip ${c.on ? 'active' : ''}" onclick="toggleExportCol(${idx})">${c.on ? '✓ ' : ''}${c.label}</button>`
+      ).join('');
+    }
+
+    function toggleExportCol(idx) {
+      exportState.cols[idx].on = !exportState.cols[idx].on;
+      renderExportCols();
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.remove('open');
+    }
+
+    function runExport(fmt) {
+      const activeCols = exportState.cols.filter(c => c.on);
+      if (!activeCols.length) { showToast('Select at least 1 column'); return; }
+      if (!exportState.rows.length) { showToast('No records to export'); return; }
+
+      if (fmt === 'csv') {
+        downloadCsv(exportState.title, activeCols, exportState.rows);
+      } else if (fmt === 'pdf') {
+        openPrintReport(exportState.title, exportState.subtitle, activeCols, exportState.rows);
+      } else {
+        copyWhatsAppText(exportState.title, exportState.subtitle, activeCols, exportState.rows);
+      }
+    }
+
+    function downloadCsv(title, cols, rows) {
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [cols.map(c => esc(c.label)).join(',')];
+      rows.forEach(r => lines.push(cols.map(c => esc(r[c.key])).join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV downloaded');
+    }
+
+    function openPrintReport(title, subtitle, cols, rows) {
+      const now = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const ths = cols.map(c => `<th>${c.label}</th>`).join('');
+      const trs = rows.map(r => `<tr>${cols.map(c => `<td>${r[c.key] ?? ''}</td>`).join('')}</tr>`).join('');
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><title>${title}</title>
+        <style>
+          body{font-family:Arial,sans-serif;margin:24px;color:#0B1849;}
+          .hdr{background:#0B1849;color:#fff;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;}
+          .hdr h1{margin:0;font-size:17px;} .hdr p{margin:3px 0 0;font-size:12px;opacity:.85;}
+          .meta{margin:12px 0;font-size:12px;color:#546170;display:flex;justify-content:space-between;}
+          table{width:100%;border-collapse:collapse;font-size:12px;}
+          th{background:#124D1C;color:#fff;text-align:left;padding:8px;border:1px solid #d6d9ce;}
+          td{padding:7px 8px;border:1px solid #d6d9ce;}
+          tr:nth-child(even){background:#f8faf8;}
+          .print-btn{background:#124D1C;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;}
+          @media print{.print-btn{display:none;}}
+        </style></head><body>
+        <div class="hdr">
+          <div><h1>MZ IT Department • Mahad Al Zahra, Surat</h1><p>${title}</p></div>
+          <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="meta"><span>${subtitle}</span><span>Date: ${now} • Rows: ${rows.length}</span></div>
+        <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+        <script>setTimeout(()=>window.print(),350);<\/script></body></html>`;
+      const w = window.open('', '_blank');
+      if (!w) { showToast('Please allow popups for PDF view'); return; }
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    }
+
+    function copyWhatsAppText(title, subtitle, cols, rows) {
+      const header = `*MZ IT Department • Mahad Al Zahra, Surat*\n*${title}*\n_${subtitle}_ (${rows.length} records)\n`;
+      const body = rows.map((r, i) => {
+        const parts = cols.map(c => `${c.label}: ${r[c.key] ?? '-'}`).join(' | ');
+        return `${i + 1}. ${parts}`;
+      }).join('\n');
+      const full = `${header}\n${body}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(() => showToast('Copied for WhatsApp!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = full;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied for WhatsApp!');
+      }
+    }
+
+    function openSummaryModal() {
+      const sel = document.getElementById('sumProgSelect');
+      sel.innerHTML = state.programs.map(p => `<option value="${p.initial}">${p.initial} - ${p.name}</option>`).join('');
+      document.getElementById('summaryReportModal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryReportModal').classList.remove('open');
+    }
+
+    function exportProgramSummary(fmt) {
+      const prog = document.getElementById('sumProgSelect').value;
+      const pObj = state.programs.find(p => p.initial === prog);
+      const cols = [
+        { key: 'lineId', label: 'ID' },
+        { key: 'budgetHead', label: 'Head' },
+        { key: 'itemName', label: 'Item' },
+        { key: 'specNotes', label: 'Specs' },
+        { key: 'sharePct', label: 'Share %' },
+        { key: 'allocAmt', label: 'Allocated (INR)' },
+        { key: 'status', label: 'Status' },
+      ];
+      const rows = [];
+      let total = 0;
+      state.budgetItems.forEach(it => {
+        const pct = Number((it.programSplit && it.programSplit[prog]) || 0);
+        if (pct > 0) {
+          const amt = Math.round((Number(it.annualTotal) || 0) * (pct / 100));
+          total += amt;
+          rows.push({
+            lineId: it.lineId,
+            budgetHead: it.budgetHead,
+            itemName: it.itemName,
+            specNotes: it.specNotes || '-',
+            sharePct: `${pct}%`,
+            allocAmt: amt,
+            status: it.status,
+          });
+        }
+      });
+      const title = `Budget 2027-28 - ${prog}`;
+      const sub = `${pObj ? pObj.name : prog} • Total Allocated: ${formatINR(total)}`;
+      if (!rows.length) { showToast(`No budget items for ${prog}`); return; }
+      if (fmt === 'csv') downloadCsv(title, cols, rows);
+      else if (fmt === 'pdf') openPrintReport(title, sub, cols, rows);
+      else copyWhatsAppText(title, sub, cols, rows);
+    }
+
+    function exportGrandMatrix(fmt) {
+      const cols = [
+        { key: 'program', label: 'Program' },
+        { key: 'name', label: 'Program Name' },
+        { key: 'opex', label: 'IT (OpEx) INR' },
+        { key: 'capex', label: 'IT-Setup (CapEx) INR' },
+        { key: 'total', label: 'Total (INR)' },
+        { key: 'approved', label: 'Approved (INR)' },
+      ];
+      const rows = state.programs.map(p => {
+        let opex = 0, capex = 0, approved = 0;
+        state.budgetItems.forEach(it => {
+          const pct = Number((it.programSplit && it.programSplit[p.initial]) || 0);
+          if (pct > 0) {
+            const amt = (Number(it.annualTotal) || 0) * (pct / 100);
+            if (it.budgetHead === 'IT (OpEx)') opex += amt;
+            else capex += amt;
+            if (it.status === 'Approved') approved += amt;
+          }
+        });
+        return {
+          program: p.initial,
+          name: p.name,
+          opex: Math.round(opex),
+          capex: Math.round(capex),
+          total: Math.round(opex + capex),
+          approved: Math.round(approved),
+        };
+      });
+      const title = 'Grand Budget Matrix 2027-28';
+      const sub = 'All 7 Programs • Mahad Al Zahra, Surat';
+      if (fmt === 'csv') downloadCsv(title, cols, rows);
+      else openPrintReport(title, sub, cols, rows);
     }
   </script>
 </body>
